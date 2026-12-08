@@ -147,6 +147,35 @@ IP banned 4h on the whole infrastructure (detected by srv-haproxy, 31 events).
 
 Two topics, two urgencies: individual bans go to a quiet topic, while anything touching the mail server or SSH goes to the urgent one. A daily cron (`crowdsec-resume`) sends a one-message summary: number of bans, top scenarios, top countries, per machine.
 
+## Update: the night a minor upgrade blocked everything
+
+One morning, every service answered **403** to the whole Internet, while the LAN was fine (it bypasses the WAF). The reverse proxy logs showed the termination flags `PR--`: the request was refused by HAProxy itself, at the WAF rule, without ever reaching a backend. During the night, unattended upgrades had moved CrowdSec from **1.8.2 to 1.8.3**, and since then every external request raised the same AppSec alert: `protocol error: malformed_uri`.
+
+The cause was in the SPOE message. It forwarded HAProxy's `url` sample, and with **HTTP/2**, `url` is the *absolute* form (`https://example.com/path`). Version 1.8.3 started validating that the URI is in *origin* form (`/path`). Asking the AppSec endpoint directly, with a documentation IP, confirmed it in three requests:
+
+{% capture termupd %}
+# for u in /assets/img/owl.png https://example.com/assets/img/owl.png example.com/assets/img/owl.png; do
+>   curl -s -o /dev/null -w "%{http_code}  $u\n" -H "X-Crowdsec-Appsec-Uri: $u" -H "X-Crowdsec-Appsec-Ip: 192.0.2.10" \
+>        -H "X-Crowdsec-Appsec-Verb: GET" -H "X-Crowdsec-Appsec-Host: example.com" -H "X-Crowdsec-Appsec-Api-Key: $KEY" http://127.0.0.1:7422/
+> done
+200  /assets/img/owl.png
+403  https://example.com/assets/img/owl.png
+403  example.com/assets/img/owl.png
+{% endcapture %}
+{% include terminal.html content=termupd title="root@lapi — asking AppSec directly" prompt="root@lapi" %}
+
+The fix is one word in the SPOE configuration: send `pathq` (path and query string, always in origin form) instead of `url`:
+
+```
+args ... method=method path=path query=query version=req.ver headers=req.hdrs url=pathq ssl=ssl_fc src-ip=src ...
+```
+
+What I kept from it:
+
+- **A one-line "WAF pause" switch.** The WAF only acts through a single `deny` rule. Commenting it out restores every service in seconds, while the IPS keeps banning at the firewall level.
+- **Fail-open covers a WAF that is down, not a WAF that is wrong.** A probe now reads the AppSec counters every 15 minutes and sends an urgent push when at least 80 % of at least 20 requests were blocked. The same incident would now ring within a quarter of an hour instead of being discovered the next morning.
+- **Test the exact sample, not the documentation.** HTTP/1.1 and HTTP/2 do not give the same `url` in HAProxy; a quick request with each protocol after any change of the SPOE message would have caught it.
+
 ## Result after a few weeks
 
 - 15 to 20 IPs banned at any time, almost all hosting providers scanning for `.env` files, WordPress admin pages and old CVEs.
