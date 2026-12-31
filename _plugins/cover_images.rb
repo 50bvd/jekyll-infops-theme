@@ -45,7 +45,7 @@ module InfopsCovers
   # "keyword" style: colours, and the words written in capitals in the subtitle
   COLORS = %w[#3b82f6 #ef4444 #10b981 #f39237 #a855f7 #0ea5e9 #eab308 #e94560 #2dd4bf].freeze
   ACRONYMS = %w[ad api aws cli cpu css dkim dmarc dns gpu html http https imap ios ip ips isms jwt k8s kms
-                kvm ldap lxc nas nfs pbs pdf php raid rhel seo sftp sql spf ssd ssh ssl sso sssd tcp tls
+                kvm ldap lxc mqtt nas nfs pbs pdf php raid rhel seo sftp sql spf ssd ssh ssl sso sssd tcp tls
                 tv udp vm vpn waf xml yaml zfs].freeze
   # JetBrains Mono (basic Latin), embedded: an SVG shown by <img> cannot load a font
   FONT = File.join(__dir__, "cover_font.woff2")
