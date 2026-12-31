@@ -63,13 +63,21 @@
     </h3>
     <div class="widget-content">
       <div class="tags-cloud">
-        {% assign sorted_tags = site.tags | sort %}
-        {% for tag in sorted_tags %}
-          <a href="{{ tag[0] | slugify | prepend: '/tags/#' | relative_url }}" class="tag">
-            {{ tag[0] }}
+        {% comment %} the most used ones, in alphabetical order {% endcomment %}
+        {% assign tags_count = site.theme_config.tags_count | default: 24 %}
+        {% capture ranked %}{% for tag in site.tags %}{{ 100000 | minus: tag[1].size }}|{{ tag[0] }}{% unless forloop.last %};;{% endunless %}{% endfor %}{% endcapture %}
+        {% assign ranked = ranked | split: ";;" | sort %}
+        {% capture top %}{% for t in ranked limit: tags_count %}{{ t | slice: 6, 1000 }}{% unless forloop.last %};;{% endunless %}{% endfor %}{% endcapture %}
+        {% assign top = top | split: ";;" | sort_natural %}
+        {% for name in top %}
+          <a href="{{ name | slugify | prepend: '/tags/#' | relative_url }}" class="tag">
+            {{ name }}
           </a>
         {% endfor %}
       </div>
+      {% if site.tags.size > tags_count %}
+      <a href="{{ '/tags/' | relative_url }}" class="widget-more">All {{ site.tags.size }} tags <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+      {% endif %}
     </div>
   </div>
   {% endif %}

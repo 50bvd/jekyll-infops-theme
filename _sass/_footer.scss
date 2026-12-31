@@ -10,7 +10,7 @@
   margin-top: 4rem;
   padding: 3rem 2rem 1.5rem;
 }
-.footer-inner { max-width: 1400px; margin: 0 auto; }
+.footer-inner { max-width: calc(1400px - 4rem); margin: 0 auto; }
 .footer-grid {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr 1fr;
@@ -36,6 +36,11 @@
   list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.4rem;
   a { color: var(--text-secondary); font-size: 0.875rem; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: color var(--transition-fast), padding-left var(--transition-fast); i { font-size: 0.7rem; color: var(--text-muted); } &:hover { color: var(--accent-blue); padding-left: 4px; } }
 }
+.footer-links .footer-post { // two lines at most, icon on the first one
+  align-items: flex-start; line-height: 1.45;
+  i { margin-top: .35em; }
+  span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+}
 .footer-text { color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 1rem; line-height: 1.5; }
 .footer-rss-btn {
   display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem;
@@ -57,6 +62,10 @@
   a { color: var(--text-muted); text-decoration: none; &:hover { color: var(--accent-blue); } }
   strong { color: var(--text-secondary); }
 }
+.footer-bottom p { margin: 0; }
 .footer-meta { display: flex; gap: 0.75rem; }
+// Room for the floating buttons (theme, back to top) at the end of the page
+@media (max-width: 1560px) { .footer-bottom { padding-left: 4rem; } }
+@media (max-width: 1100px) { .footer-bottom { min-height: 7.5rem; align-items: flex-end; } }
 @media (max-width: 1100px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; } }
-@media (max-width: 600px)  { .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; } .footer-bottom { flex-direction: column; text-align: center; } }
+@media (max-width: 600px)  { .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; } .footer-bottom { flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-inline: 3rem; min-height: 0; } }

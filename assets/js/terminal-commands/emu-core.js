@@ -26,6 +26,12 @@
   var MINIMAL = new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0]);
   function message(e) { return String((e && e.message) || e); }
 
+  // Policies that blocked WebAssembly (page and worker): they name the culprit
+  var blockedBy = [];
+  document.addEventListener('securitypolicyviolation', function(e) {
+    if (/^wasm/.test(e.blockedURI) && e.originalPolicy) blockedBy.push(e.originalPolicy);
+  });
+
   function pageRefusal() {                 // '' when this page may compile WebAssembly
     if (typeof WebAssembly !== 'object') return 'WebAssembly is disabled in this browser';
     try { new WebAssembly.Module(MINIMAL); return ''; } catch (e) { return message(e); }
@@ -51,7 +57,10 @@
       var t = setTimeout(function() { done(reject, new Error('worker timeout')); }, 30000);
       w.onmessage = function(e) {
         if (e.data && e.data.module) done(resolve, e.data.module);
-        else done(reject, new Error((e.data && e.data.error) || 'worker error'));
+        else {
+          if (e.data && e.data.policy) blockedBy.push(e.data.policy);
+          done(reject, new Error((e.data && e.data.error) || 'worker error'));
+        }
       };
       w.onmessageerror = function() { done(reject, new Error('the module could not be handed back')); };
       w.onerror = function(e) { e.preventDefault(); done(reject, new Error(e.message || 'worker error')); };
@@ -119,19 +128,35 @@
     for (var i = 0; i < 3e6; i++) x = (x + i * 7) | 0;
     return performance.now() - t > 40 && x !== 1;
   }
-  // Tell the visitor why the JavaScript build is used, and what to do
+  // Tell the visitor why the JavaScript build is used, and what to do. The
+  // details are printed once per tab, then only the first line.
   function explainCore(M, name, print) {
     if (M.coreKind !== 'js') return;
-    var why = M.wasmWhy, all = why.page + ' ' + why.worker, host = location.hostname;
-    var av = /kaspersky/i.test(all) ? 'Kaspersky' : (/eset|avast|avg|bitdefender|norton/i.exec(all) || [''])[0];
-    print(name + ': WebAssembly is not available here, using the JavaScript version (slower).', 'term-out-warn');
+    var why = M.wasmWhy, host = location.hostname;
+    var all = [why.page, why.worker].concat(blockedBy).join(' ');
+    var av = /kaspersky/i.test(all) ? 'Kaspersky' : (/eset|avast|avg|bitdefender|norton/i.exec(blockedBy.join(' ')) || [''])[0];
+    var again = false;
+    try { again = !!sessionStorage.getItem('infops-wasm-explained'); sessionStorage.setItem('infops-wasm-explained', '1'); } catch (e) { /* storage off */ }
+    var csp = blockedBy.length > 0 || /content.security|\bcsp\b/i.test(all);
+    print(name + ': JavaScript version, slower: ' + (av ? av + ' blocks WebAssembly on this site.'
+      : csp ? 'WebAssembly is blocked by a security policy.' : 'WebAssembly is not available here.'), 'term-out-warn');
+    console.info('[infops] WebAssembly refused:', { page: why.page, worker: why.worker, policies: blockedBy });
+    if (again) return;
     if (/disabled in this browser/.test(all) || jitLooksDisabled()) {
-      print(name + ': this browser also runs JavaScript without its optimising compiler. Edge: Settings → Privacy → "Enhance your security on the web", ' +
-        'add ' + host + ' to the exceptions. iPhone: Lockdown Mode, exclude this site. Then reload the page.', 'term-out-warn');
+      print('  This browser also runs JavaScript without its optimising compiler. Edge: Settings → Privacy → "Enhance your security on the web", ' +
+        'add ' + host + ' to the exceptions. iPhone: Lockdown Mode, exclude this site. Then reload the page.', 'term-out-dim');
     }
-    if (av) print(name + ': ' + av + ' rewrites the security policy of this site: add ' + host + ' to its exclusions (Web Anti-Virus → trusted addresses) and reload.', 'term-out-warn');
-    if (why.page) print(name + ': page: ' + why.page.slice(0, 240));
-    if (why.worker && why.worker !== why.page) print(name + ': worker: ' + why.worker.slice(0, 240));
+    if (av === 'Kaspersky') {
+      print('  To get full speed: Kaspersky → Settings → Network settings → untick "Inject script into web traffic", or add ' + host + ' to the trusted addresses, then reload.', 'term-out-dim');
+    } else if (av) {
+      print('  To get full speed: add ' + host + ' to the web protection exclusions of ' + av + ', then reload.', 'term-out-dim');
+    } else if (blockedBy.length) {
+      // both policies of this theme allow WebAssembly on terminal pages: this one comes from elsewhere
+      var rule = (/(?:^|;)\s*(script-src [^;]*)/.exec(blockedBy[0]) || /(?:^|;)\s*(default-src [^;]*)/.exec(blockedBy[0]) || ['', blockedBy[0]])[1];
+      print('  Added on the way by a proxy, an antivirus or an extension: ' + rule.slice(0, 200), 'term-out-dim');
+    } else {
+      print('  ' + (why.page || why.worker).slice(0, 200), 'term-out-dim');
+    }
   }
 
   function cstr(M, str) {

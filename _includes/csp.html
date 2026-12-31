@@ -38,7 +38,6 @@
 {% capture frame_src %}'self'{% endcapture %}
 
 {% if a.goatcounter_code and a.goatcounter_code != "" %}
-  {% capture script_src %}{{ script_src }} https://gc.zgo.at{% endcapture %}
   {% capture connect_src %}{{ connect_src }} https://{{ a.goatcounter_code }}.goatcounter.com{% endcapture %}
 {% endif %}
 {% if a.google_analytics_id and a.google_analytics_id != "" %}

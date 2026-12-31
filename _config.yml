@@ -117,6 +117,7 @@ theme_config:
   show_categories:    true
   show_tags:          true
   recent_posts_count: 5
+  tags_count:         24   # most used tags in the sidebar, then a link to all of them
 
   # ── Post options ───────────────────────────────────────────────────────
   reading_time:          true
@@ -171,6 +172,8 @@ theme_config:
     show_sitemap:    true
     show_built_with: true
     custom_text:     ""
+    hosting:         "GitHub Pages"     # badge under the RSS button
+    hosting_icon:    "fab fa-github"
 
   seo:
     image: "/assets/images/og-default.png"

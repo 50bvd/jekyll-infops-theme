@@ -39,11 +39,13 @@
               color var(--transition-fast), border-color var(--transition-fast);
 
   &.is-visible { opacity: 1; visibility: visible; transform: none; }
-  &:hover { color: var(--accent-blue); border-color: var(--accent-blue); transform: translate3d(0, -2px, 0); }
+  &:hover { color: var(--accent-blue); transform: translate3d(0, -2px, 0); }
 
-  // Reading progress ring
-  svg { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); transform: rotate(-90deg); pointer-events: none; }
-  circle { fill: none; stroke: var(--accent-blue); stroke-width: 2; stroke-linecap: round; opacity: .7; }
+  // Reading progress ring: same box as the button, border included, so the
+  // 2-unit stroke (r = 23 in a 48-unit viewBox) lies exactly on its edge.
+  // max-width: the global svg rule would shrink it and push it off centre.
+  svg { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); max-width: none; transform: rotate(-90deg); pointer-events: none; }
+  circle { fill: none; stroke: var(--accent-blue); stroke-width: 2; stroke-linecap: round; }
 }
 
 @media (max-width: 768px) {

@@ -275,9 +275,7 @@ body > * { position: relative; z-index: 1; }
     border-radius: var(--radius-md);
     overflow: hidden;
     border: 1px solid var(--border-color);
-    display: block;
-    overflow-x: auto;        // scroll horizontal sur mobile
-    -webkit-overflow-scrolling: touch;
+    @media (max-width: 768px) { display: block; overflow-x: auto; } // scrolls sideways on phones
 
     thead th {
       background: var(--bg-tertiary);
