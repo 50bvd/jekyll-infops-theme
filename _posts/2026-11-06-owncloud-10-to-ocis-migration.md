@@ -7,6 +7,9 @@ categories: [Self-hosting, Infrastructure]
 tags: [owncloud, ocis, infinite-scale, lxc, proxmox, rclone, webdav, haproxy, migration]
 description: "ownCloud 10 runs on PHP 7.4 and reaches end of life. Moving a small self-hosted cloud to oCIS: a single Go binary in a Debian 13 LXC, an inventory before migrating, file copy with rclone over WebDAV, and a switch behind the same domain."
 toc: true
+cover_title: "OCIS"
+cover_subtitle: "ownCloud · Migration · LXC"
+cover_color: "#0ea5e9"
 ---
 
 My self-hosted cloud was an ownCloud 10 instance in an LXC. During a security review it stood out: **PHP 7.4**, without official security fixes for years, Apache, Redis, a database on the central MariaDB server, and Webmin plus Adminer still installed from an old experiment. ownCloud 10 itself reaches its end of life at the end of 2026.

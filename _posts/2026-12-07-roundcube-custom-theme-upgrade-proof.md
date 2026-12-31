@@ -7,6 +7,9 @@ categories: [Mail, Web]
 tags: [roundcube, elastic, less, css, dark-mode, php, javascript, playwright, iredmail]
 description: "Giving Roundcube 1.7 a custom look and a friendlier workflow (select all, bulk actions, hover actions, avatars) without copying a single Elastic template — and making sure an upgrade can never break it."
 toc: true
+cover_title: "ROUNDCUBE"
+cover_subtitle: "Theme · Dark mode · Plugin"
+cover_color: "#2dd4bf"
 ---
 
 Roundcube is solid, but two things bothered me daily. It looks dated next to modern mail apps, and simple actions are hidden: to *select all* and *mark as read*, you open a "Select" menu, then a "Mark" menu. I also had one hard requirement:

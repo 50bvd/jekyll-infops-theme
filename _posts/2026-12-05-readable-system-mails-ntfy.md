@@ -7,6 +7,9 @@ categories: [Monitoring, Mail]
 tags: [postfix, python, html-email, dark-mode, ntfy, proxmox, cron, logwatch]
 description: "Every machine of the homelab mails its reports to one alias. A small Python filter behind a Postfix pipe rewrites each message into a clean card with a reliable status, a summary on top and the full text below, keeps the attachments, supports dark mode, and pushes real failures to the phone."
 toc: true
+cover_title: "NTFY"
+cover_subtitle: "Postfix · Python · Alerts"
+cover_color: "#10b981"
 ---
 
 Once every machine of the homelab could send mail through my own mail server, my inbox filled up with what system mail usually looks like: `Cron <root@srv-db> test -x /usr/sbin/anacron…`, raw Logwatch dumps, OpenBSD's *daily insecurity output* with broken accents, Proxmox backup reports where the one line that matters is buried at the bottom.

@@ -7,6 +7,9 @@ categories: [Security, Infrastructure]
 tags: [crowdsec, ips, waf, haproxy, openbsd, pf, nftables, ntfy, homelab]
 description: "Replacing a honeypot idea with CrowdSec: a central API in an LXC, agents on every exposed VM, firewall bouncers everywhere (pf on OpenBSD included), an AppSec WAF behind HAProxy, and short push notifications."
 toc: true
+cover_title: "CROWDSEC"
+cover_subtitle: "IPS · WAF · HAProxy"
+cover_color: "#ef4444"
 ---
 
 My homelab exposes a handful of services to the Internet: a reverse proxy, game servers with their SFTP port, a mail server. For a long time the only protection beyond the firewall was fail2ban, configured machine by machine. I considered putting a honeypot in the router's DMZ, then dropped the idea: a honeypot tells you who is knocking, it does not stop them.

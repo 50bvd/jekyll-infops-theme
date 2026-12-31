@@ -7,6 +7,9 @@ categories: [Security, Infrastructure]
 tags: [hardening, ssh, unattended-upgrades, letsencrypt, haproxy, bash, audit, proxmox, smart]
 description: "A clean-up pass on every machine (SSH keys only, automatic security updates, removal of forgotten services, wildcard certificates by DNS-01) followed by a read-only audit script run from the hypervisor that checks all VMs, containers, backups and the network edge — and what it found."
 toc: true
+cover_title: "HARDENING"
+cover_subtitle: "SSH · Audit · Debian"
+cover_color: "#eab308"
 ---
 
 A homelab grows by accretion. Each project leaves something behind: a test service still listening, a package nobody updates, a file in `/root`, a user account from a tutorial. This article covers one hardening sweep across the whole lab, then the tool that keeps it honest afterwards: a read-only audit that I can run any time.

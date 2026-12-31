@@ -7,6 +7,9 @@ categories: [Network, Homelab]
 tags: [pihole, dns, raspberry-pi, docker, blocklists, smart-tv, padd, conditional-forwarding]
 description: "Maintenance round on a Raspberry Pi running Pi-hole 6 in Docker as the whole home's DNS: a sane set of blocklists, blocking a smart TV's telemetry, why DNS cannot block YouTube ads, showing device names instead of IPs, and getting PADD back on the Pi's screen."
 toc: true
+cover_title: "PI-HOLE 6"
+cover_subtitle: "DNS · Blocklists · Smart TV"
+cover_color: "#e94560"
 ---
 
 My Raspberry Pi has been the DNS server of the whole house for a while: the ISP router hands it out to every device. The [first article]({% post_url 2026-01-15-pihole-raspberry-pi-dns %}) covered the installation; this one is the maintenance round a year later, now on **Pi-hole 6** running in Docker.

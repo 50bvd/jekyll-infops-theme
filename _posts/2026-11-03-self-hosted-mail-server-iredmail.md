@@ -7,6 +7,9 @@ categories: [Mail, Infrastructure]
 tags: [iredmail, postfix, dovecot, roundcube, mariadb, sieve, spf, dkim, dmarc, imap]
 description: "Running my own mail server for my domain from a residential connection: choosing iRedMail, moving its databases to the homelab's central MariaDB, DNS records for deliverability, server-side filtering with Sieve, and why custom folders did not appear in Apple Mail."
 toc: true
+cover_title: "IREDMAIL"
+cover_subtitle: "Mail · Postfix · Debian"
+cover_color: "#3b82f6"
 ---
 
 Self-hosting mail has a reputation: easy to install, hard to get delivered, and unforgiving when it breaks. I still wanted my own address on my own domain, sending directly from my connection, with a webmail, and with every machine of the homelab able to send me alerts through it.

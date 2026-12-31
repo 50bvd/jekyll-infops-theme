@@ -7,6 +7,9 @@ categories: [Backup, Infrastructure]
 tags: [proxmox, pbs, backup, encryption, deduplication, restore-test, zfs, ransomware]
 description: "Daily deduplicated backups of every VM, container and the host itself with Proxmox Backup Server: client-side encryption with a master key, a token that cannot delete anything, automatic protection, weekly verification, a weekly restore test — and the lesson a failing disk taught me."
 toc: true
+cover_title: "PBS"
+cover_subtitle: "Proxmox · Backup · Encryption"
+cover_color: "#f39237"
 ---
 
 For a long time my homelab had no real backup. One VM holds a database with a very large table (the render cache of a Minecraft web map), and I did not want nightly dumps of it. Then I realised that this database also held everything else I cared about, and the decision flipped: **everything gets backed up, every night, and restores get tested.**

@@ -7,6 +7,9 @@ categories: [Monitoring, Infrastructure]
 tags: [beszel, scrutiny, smart, healthchecks, proxmox, openbsd, lm-sensors, open-source]
 description: "Lightweight monitoring for a Proxmox homelab: Beszel agents on every VM and container (OpenBSD included, with an upstream contribution), SMART health with Scrutiny, Apple SMC temperatures, and healthchecks.io to know when everything is down."
 toc: true
+cover_title: "BESZEL"
+cover_subtitle: "Monitoring · Scrutiny · ntfy"
+cover_color: "#a855f7"
 ---
 
 The question that started it was simple: *is there a nice web page that shows me how my server is doing?* Temperatures, disks, load, and alerts when something goes wrong. The answer ended up being three small tools, each doing one thing well.

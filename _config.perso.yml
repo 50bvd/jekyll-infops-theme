@@ -42,6 +42,10 @@ theme_config:
     library: "/assets/roms/roms.json"
   terminal_user: "50bvd@homelab"
 
+  # Generated article covers: one big word and a colour per subject
+  covers:
+    style: "keyword"
+
   terminal_boot:
     user:  "50bvd"
     host:  "macpro"
