@@ -248,6 +248,9 @@
 // --------------------------------------------------------------------------
 .comments-section { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border-color); .comments-title { color: var(--text-primary); margin-bottom: 2rem; display: flex; align-items: center; gap: 0.5rem; i { color: var(--accent-blue); } } }
 .utterances { max-width: 100%; }
+// The page is declared dark, Disqus' frame declares nothing: the browser then paints
+// an opaque white background behind its light text. "light" makes it transparent again.
+#disqus_thread iframe { color-scheme: light; }
 
 .recent-posts > h2 { color: var(--accent-blue); margin-bottom: 2rem; display: flex; align-items: center; gap: 0.5rem; font-size: 1.6rem; i { font-size: 1.1rem; } }
 
