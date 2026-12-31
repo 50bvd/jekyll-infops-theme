@@ -263,7 +263,7 @@ body.term-fullscreen .back-to-top { display: none !important; }
   .terminal-window.is-playing .term-game-exit { display: block; }
 }
 
-// ── GBA emulator (terminal-commands/gba.js) ──────────────────────────────────
+// ── Emulators (terminal-commands/emu-core.js, gba.js, doom.js) ──────────────────────────────────
 .terminal-window.is-dropping { outline: 2px dashed rgba(var(--term-color), .8); outline-offset: -6px; }
 .gba-pad {
   position: absolute; inset: auto 0 0 0; z-index: 19; height: 46%;
@@ -368,6 +368,19 @@ body.term-fullscreen .back-to-top { display: none !important; }
 .gba-pad .gba-menu-btn { right: .8rem; top: .6rem; bottom: auto; min-width: 2.6rem; min-height: 2.6rem; }
 [data-theme="light"] .gba-menu { background: rgba(30,37,48,.28); }
 @media (prefers-reduced-motion: reduce) { .gba-menu, .gba-menu-box { transition: none; } }
+
+.gba-keys {
+  display: grid; grid-template-columns: auto 1fr; gap: .3rem 1rem; margin: 0; font-size: .82rem;
+  dt { color: var(--text-secondary); }
+  dd { margin: 0; font-family: var(--font-mono); font-size: .78rem; color: var(--text-primary); }
+}
+// Doom: a wide FIRE button within reach of the thumb, step left / right above the arrows
+.is-doom .gba-pad {
+  .gba-a { min-width: 4.4rem; min-height: 4.4rem; bottom: 4.6rem; background: rgba(180,35,20,.45); }
+  .gba-b { right: 5.8rem; bottom: 2.4rem; }
+  .gba-r { right: auto; left: 6.6rem; }
+  .gba-menu-btn { top: 3rem; }              // below the status bar
+}
 
 // ── Boot logo image (terminal_boot.image) ────────────────────────────────────
 .term-neofetch {

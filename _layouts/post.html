@@ -47,7 +47,7 @@ layout: default
       {% if page.tags.size > 0 %}
       <div class="post-tags">
         {% for tag in page.tags %}
-          <a href="{{ '/tags/#' | append: tag | slugify | relative_url }}" class="tag">{{ tag }}</a>
+          <a href="{{ tag | slugify | prepend: '/tags/#' | relative_url }}" class="tag">{{ tag }}</a>
         {% endfor %}
       </div>
       {% endif %}
@@ -150,7 +150,7 @@ layout: default
                 {{ post.date | date: "%b %d, %Y" }}
               </time>
               {% if post.tags.first %}
-                <span class="related-tag">{{ post.tags.first }}</span>
+                <a class="related-tag" href="{{ post.tags.first | slugify | prepend: '/tags/#' | relative_url }}">{{ post.tags.first }}</a>
               {% endif %}
             </div>
             <h4><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h4>
@@ -183,15 +183,3 @@ layout: default
   </div>
 </aside>
 {% endif %}
-
-<style>
-/* Post page: single column, max-width for readability */
-.post-container {
-  max-width: 860px;
-  margin: 0 auto;
-  padding: 2rem;
-}
-@media (max-width: 768px) {
-  .post-container { padding: 1rem; }
-}
-</style>

@@ -1,0 +1,11 @@
+// =============================================================================
+// _mixins.scss — shared mixins (no CSS output)
+// =============================================================================
+
+// Hover / state transitions. Lists the properties components really change:
+// `transition: all` also animated sizes and every inherited colour, which made
+// theme switching and layout changes stutter.
+@mixin transition($timing) {
+  transition: color $timing, background-color $timing, border-color $timing, box-shadow $timing,
+              transform $timing, opacity $timing, visibility $timing;
+}

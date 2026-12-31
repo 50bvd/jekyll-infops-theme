@@ -248,6 +248,7 @@ exclude:
   - .sass-cache/
   - .jekyll-cache/
   - vendor/
+  - "assets/**/README.md"
   - BAK/
   - "*.sh"
   - "*.bak"

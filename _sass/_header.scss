@@ -2,6 +2,8 @@
 // _header.scss — Sticky navigation bar (+ .is-scrolled state, see scroll-fx.js)
 // =============================================================================
 
+@use "mixins" as *;
+
 .main-header {
   background: var(--bg-secondary);
   background: color-mix(in srgb, var(--bg-secondary) 84%, transparent);
@@ -57,7 +59,7 @@
   border-radius: var(--radius-md);
   font-weight: 500;
   font-size: 0.9rem;
-  transition: all var(--transition-fast);
+  @include transition(var(--transition-fast));
   white-space: nowrap;
 }
 .nav-link:hover, .nav-link.active {
@@ -193,7 +195,7 @@
   padding: 0.4rem;
   z-index: 1001;
 }
-.hamburger { display: block; width: 22px; height: 2px; background: var(--text-primary); border-radius: 2px; transition: all var(--transition-normal); }
+.hamburger { display: block; width: 22px; height: 2px; background: var(--text-primary); border-radius: 2px; @include transition(var(--transition-normal)); }
 .navbar-toggle.active .hamburger:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
 .navbar-toggle.active .hamburger:nth-child(2) { opacity: 0; transform: scaleX(0); }
 .navbar-toggle.active .hamburger:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
@@ -215,7 +217,7 @@
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: all var(--transition-normal);
+    @include transition(var(--transition-normal));
     box-shadow: var(--shadow-lg);
   }
   .navbar-menu.active { transform: translateY(0); opacity: 1; visibility: visible; pointer-events: auto; }

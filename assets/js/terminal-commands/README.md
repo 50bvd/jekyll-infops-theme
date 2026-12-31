@@ -16,6 +16,9 @@ Each file registers one or more commands via `window.Terminal.register()`.
 | `tetris.js` | 🧱 Tetris |
 | `2048.js` | 🔢 2048 |
 | `gba.js` | 🎮 Game Boy Advance emulator — `gba` loads a ROM from your computer (gpSP → WebAssembly, runs locally; see `tools/gba-emulator/`) |
+| `doom.js` | 👹 Doom — `doom` plays Freedoom episode 1 or your own WAD (doomgeneric → WebAssembly; see `tools/doom/`) |
+| `emu-loader.js` | registers `gba` and `doom`, downloads their files on demand |
+| `emu-core.js`, `emu-audio-worklet.js`, `gba-compile-worker.js` | shared by both: WebAssembly loading, sound, saves, menus |
 
 Games run on the shared engine `ctx.createGame()` (same window size for every
 game, scaled in fullscreen, fixed 60 Hz update, pause / replay / best score).

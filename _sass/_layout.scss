@@ -2,6 +2,8 @@
 // _layout.scss — Structure globale, grilles, conteneurs
 // =============================================================================
 
+@use "mixins" as *;
+
 // --------------------------------------------------------------------------
 // Canvas background
 // --------------------------------------------------------------------------
@@ -38,7 +40,7 @@ body > * { position: relative; z-index: 1; }
   margin-bottom: 1.5rem;
   position: relative;
   overflow: hidden;
-  transition: all var(--transition-normal);
+  @include transition(var(--transition-normal));
 
   &::before {
     content: '';
@@ -47,14 +49,15 @@ body > * { position: relative; z-index: 1; }
     width: 4px;
     background: var(--gradient-primary);
     border-radius: var(--radius-sm) 0 0 var(--radius-sm);
-    transition: width var(--transition-normal);
+    transform-origin: left;
+    transition: transform var(--transition-normal);
   }
 
   &:hover {
     transform: translateY(-3px);
     box-shadow: var(--shadow-lg), var(--shadow-glow);
     border-color: var(--accent-blue);
-    &::before { width: 6px; }
+    &::before { transform: scaleX(1.5); }
   }
 
   .post-meta {
@@ -402,7 +405,7 @@ body > * { position: relative; z-index: 1; }
   font-size: 0.85rem;
   font-weight: 500;
   text-decoration: none;
-  transition: all var(--transition-fast);
+  @include transition(var(--transition-fast));
   &:hover { background: rgba(86,211,100,.2); }
 }
 .post-share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.9rem; strong { color: var(--text-secondary); margin-right: 0.25rem; } }
@@ -419,7 +422,7 @@ body > * { position: relative; z-index: 1; }
   cursor: pointer;
   background: var(--bg-tertiary);
   color: var(--text-secondary);
-  transition: all var(--transition-fast);
+  @include transition(var(--transition-fast));
   &:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
   &.twitter  { &:hover { background: rgba(29,161,242,.1); color: #1da1f2; border-color: #1da1f2; } }
   &.linkedin { &:hover { background: rgba(0,119,181,.1); color: #0077b5; border-color: #0077b5; } }
@@ -447,7 +450,7 @@ body > * { position: relative; z-index: 1; }
   color: var(--text-primary);
   padding: 1rem;
   border-radius: var(--radius-md);
-  transition: all var(--transition-normal);
+  @include transition(var(--transition-normal));
   flex: 1;
   max-width: 45%;
   &:hover { background: var(--bg-tertiary); transform: translateY(-2px); }
@@ -473,11 +476,11 @@ body > * { position: relative; z-index: 1; }
   padding: 1.5rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-color);
-  transition: all var(--transition-normal);
+  @include transition(var(--transition-normal));
   &:hover { transform: translateY(-3px); box-shadow: var(--shadow-glow); }
   .related-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; font-size: 0.85rem; }
   .related-date { color: var(--text-secondary); }
-  .related-tag { background: rgba(88,166,255,.1); color: var(--accent-blue); padding: 0.2rem 0.6rem; border-radius: var(--radius-full); }
+  .related-tag { background: rgba(88,166,255,.1); color: var(--accent-blue); text-decoration: none; padding: 0.2rem 0.6rem; border-radius: var(--radius-full); }
   h4 { margin-bottom: 0.8rem; font-size: 1.1rem; a { color: var(--text-primary); text-decoration: none; &:hover { color: var(--accent-blue); } } }
   .related-excerpt { color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.5; }
   .read-more-small { color: var(--accent-blue); text-decoration: none; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.3rem; &:hover { text-decoration: underline; } }
@@ -519,7 +522,7 @@ body > * { position: relative; z-index: 1; }
 }
 .search-box {
   position: relative; margin-bottom: 2rem;
-  input { width: 100%; padding: 1rem 3.5rem 1rem 1.5rem; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); color: var(--text-primary); font-size: 1.1rem; transition: all var(--transition-normal); &:focus { outline: none; border-color: var(--accent-blue); box-shadow: 0 0 0 3px rgba(88,166,255,.15); } }
+  input { width: 100%; padding: 1rem 3.5rem 1rem 1.5rem; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); color: var(--text-primary); font-size: 1.1rem; @include transition(var(--transition-normal)); &:focus { outline: none; border-color: var(--accent-blue); box-shadow: 0 0 0 3px rgba(88,166,255,.15); } }
   .search-icon { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
 }
 .search-results {

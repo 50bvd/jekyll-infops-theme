@@ -1,6 +1,7 @@
 /**
  * modules/notifications.js — Toast notifications
  * showNotification(message, type) is a global function used by other modules.
+ * copyText(text) → Promise, also used by the code blocks' copy button.
  * copyPageUrl() is also global (share button in post footer, [data-copy-url]).
  * Types: 'success' | 'error' | 'info'
  */
@@ -28,7 +29,12 @@ function showNotification(msg, type) {
 }
 
 function copyText(text) {
-  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text).catch(() => copyWithSelection(text));
+  }
+  return copyWithSelection(text);
+}
+function copyWithSelection(text) {
   return new Promise((resolve, reject) => {
     const ta = document.createElement('textarea');
     ta.value = text;

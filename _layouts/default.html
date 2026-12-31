@@ -134,8 +134,8 @@
   <script src="{{ '/assets/vendor/prism/plugins/autoloader/prism-autoloader.min.js' | relative_url }}{{ av }}" defer></script>
 
   {% comment %} Commands and games only where there is a terminal to run them (home hero,
-     or any page with `terminal: true` in its front matter). The GBA emulator (gba.js) is
-     fetched by gba-loader.js (from next to it) after the page has loaded, or on first use. {% endcomment %}
+     or any page with `terminal: true` in its front matter). The emulators (gba.js,
+     doom.js) are fetched by emu-loader.js (from next to it) after the page, or on first use. {% endcomment %}
   {% assign load_terminal = false %}
   {% if has_hero and site.theme_config.show_terminal != false and site.theme_config.terminal.enabled != false %}{% assign load_terminal = true %}{% endif %}
   {% if page.terminal %}{% assign load_terminal = true %}{% endif %}
