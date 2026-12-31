@@ -393,6 +393,9 @@ body.term-fullscreen .back-to-top { display: none !important; }
   image-rendering: auto;
 }
 .term-neofetch-info { min-width: 0; }
+// ASCII logo: removed by hero-terminal.js when the info wraps below it
+.term-neofetch.is-ascii { align-items: flex-start; flex-wrap: wrap; gap: .4rem 1.2rem; }
+.term-neofetch-ascii { white-space: pre; flex-shrink: 0; max-width: 100%; overflow: hidden; }
 @media (max-width: 420px) {
   .term-neofetch { flex-direction: column; align-items: flex-start; gap: .6rem; }
 }
