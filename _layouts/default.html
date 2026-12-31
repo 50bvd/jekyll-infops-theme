@@ -65,9 +65,10 @@
   {% feed_meta %}
 
   {% comment %} og:title, og:description and og:url are already emitted by jekyll-seo-tag: only add the default image {% endcomment %}
-  {% unless page.image %}
-  <meta property="og:image"  content="{{ site.theme_config.seo.image | default: '/assets/images/og-default.png' | absolute_url }}">
-  <meta name="twitter:image" content="{{ site.theme_config.seo.image | default: '/assets/images/og-default.png' | absolute_url }}">
+  {% assign og_image = site.theme_config.seo.image %}
+  {% unless page.image or og_image == nil or og_image == "" %}
+  <meta property="og:image"  content="{{ og_image | absolute_url }}">
+  <meta name="twitter:image" content="{{ og_image | absolute_url }}">
   {% endunless %}
 
   {% include analytics.html %}

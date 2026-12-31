@@ -178,7 +178,8 @@ theme_config:
     hosting_icon:    "fab fa-github"
 
   seo:
-    image: "/assets/images/og-default.png"
+    image: ""        # shared by pages without a cover (PNG/JPG, 1200x630); empty = generated
+                     # from the title and tagline
     noindex: false   # true = ask search engines not to index (used by the preprod build)
 
   # ── Security ───────────────────────────────────────────────────────────
