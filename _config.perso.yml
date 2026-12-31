@@ -46,6 +46,10 @@ theme_config:
   covers:
     style: "keyword"
 
+  footer:
+    hosting:      "Self-hosted"   # the public demo keeps "GitHub Pages"
+    hosting_icon: "fas fa-server"
+
   terminal_boot:
     user:  "50bvd"
     host:  "macpro"

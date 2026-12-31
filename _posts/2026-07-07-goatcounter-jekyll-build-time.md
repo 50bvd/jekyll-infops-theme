@@ -1,115 +1,137 @@
 ---
 layout: post
-title: "Adding a GoatCounter visitor counter to a Jekyll site without a browser-side request"
+title: "A GoatCounter visitor counter on a Jekyll site: built in, then refreshed"
 date: 2026-07-07
 author: "50bvd"
 categories: [Infrastructure, Analytics]
-tags: [jekyll, goatcounter, ruby, analytics, ca-certificates]
-description: "Getting around CORS and blocker issues on GoatCounter endpoints by fetching the visitor count server-side, at Jekyll build time, instead of from the visitor's browser."
+tags: [jekyll, goatcounter, ruby, analytics, haproxy, csp, pihole]
+description: "Showing the monthly visitors of a whole Jekyll site: the right GoatCounter endpoint, a number written at build time and refreshed in the browser, and the CSP header and DNS blocklist that kept it at zero."
 image: /assets/images/posts/goatcounter-dark.svg
 image_light: /assets/images/posts/goatcounter-light.svg
 ---
 
-GoatCounter is a lightweight, privacy-friendly alternative to Google Analytics. Showing a simple "visitors / month" counter on the home page looks trivial — in practice, every browser-side approach hits a different wall. This guide documents the problem and the solution that actually works: fetch everything server-side, at build time.
+GoatCounter is a lightweight, privacy-friendly alternative to Google Analytics. Showing a simple "visitors / month" number on the home page looks trivial. It took me two attempts: the first version of this article used an endpoint that only counted one page, and two pieces of my own network were hiding the rest.
 
-## What doesn't work
+{% include callout.html type="info" title="Updated in December 2026" content="The July version called `/counter//.json`, which only counts visits to the home page, and said the browser could not read it. Both points are corrected below." %}
 
-**The official stats API** (`/api/v0/stats/total`) always requires a Bearer token, even with the dashboard set to public:
+## The right endpoint
+
+**The statistics API** (`/api/v0/stats/total`) always requires a token, even when the dashboard is public:
 
 {% capture term11 %}
 $ curl -s https://MYCODE.goatcounter.com/api/v0/stats/total
 {"error":"no Authorization header"}
 {% endcapture %}
-{% include terminal.html content=term11 title="Official API without a token" prompt="user@laptop:~" %}
+{% include terminal.html content=term11 title="Statistics API without a token" prompt="user@laptop:~" %}
 
-**The public `/counter/*.json` endpoint**, meant to be embedded without a token, works with `curl` but breaks with `fetch()` from the browser:
+**The public visitor counter** needs no token. Its address contains the path of the page to count, so `/counter//.json` means "the page `/`", in other words the home page alone. For the whole site, the path is the word `TOTAL`:
 
-{% capture term12 %}
-! Access to fetch at 'https://mycode.goatcounter.com/counter//.json?...'
-! from origin 'https://mydomain.com' has been blocked by CORS policy:
-! No 'Access-Control-Allow-Origin' header is present
-{% endcapture %}
-{% include terminal.html content=term12 title="DevTools — Console" prompt="console" %}
+```bash
+curl -s "https://MYCODE.goatcounter.com/counter/TOTAL.json?start=month"
+```
 
-**The `<img>` variant with `/counter/*.svg`** gets around CORS in theory (images aren't subject to it) — but still fails with a `499`/`net::ERR_FAILED`, reproducible on both PC and mobile, unrelated to any local ad blocker.
+Three things to know:
 
-## The solution: fetch server-side, at build time
+- it answers `403` until **Settings → Allow adding visitor counts on your website** is ticked;
+- the number is cached, for up to 4 hours;
+- `count` is formatted text (`"1,234"`), not a number: strip everything that is not a digit.
 
-Instead of relying on the visitor's browser, a Jekyll plugin fetches the number once, during `jekyll build`/`jekyll serve`, and injects it straight into the generated static HTML — no network request at all when the page loads.
+## Step 1: write the number at build time
+
+A Jekyll plugin asks for the count during `jekyll build` and puts it straight into the HTML. The number is there as soon as the page arrives, even without JavaScript.
 
 ```ruby
 # _plugins/goatcounter_stats.rb
 require "net/http"
 require "json"
-require "date"
 
 Jekyll::Hooks.register :site, :after_reset do |site|
-  code = site.config.dig("analytics", "goatcounter_code")
-  next if code.nil? || code.empty?
+  code = site.config.dig("analytics", "goatcounter_code").to_s
+  next if ENV["JEKYLL_ENV"] != "production" || code !~ /\A[a-z0-9-]+\z/i
 
   begin
-    end_date   = Date.today
-    start_date = end_date - 30
-    uri = URI("https://#{code}.goatcounter.com/counter//.json?start=#{start_date}&end=#{end_date}")
-
-    Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 5, read_timeout: 5) do |http|
-      res = http.get(uri.request_uri)
-      if res.is_a?(Net::HTTPSuccess)
-        data = JSON.parse(res.body)
-        site.config["goatcounter_visitors"] = (data["count_unique"] || data["count"] || "0").to_i
-      end
+    uri = URI("https://#{code}.goatcounter.com/counter/TOTAL.json?start=month")
+    res = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 5, read_timeout: 5) do |http|
+      http.get(uri.request_uri)
+    end
+    if res.is_a?(Net::HTTPSuccess)
+      count = JSON.parse(res.body)["count"].to_s.gsub(/\D/, "")
+      site.config["goatcounter_visitors"] = count.to_i unless count.empty?
+    else
+      Jekyll.logger.warn "GoatCounter:", "HTTP #{res.code}"
     end
   rescue StandardError => e
-    Jekyll.logger.warn "goatcounter_stats:", "fetch failed (#{e.message})"
+    Jekyll.logger.warn "GoatCounter:", "count not fetched (#{e.message})"
   end
 end
 ```
 
-{% include callout.html type="warning" title="ca-certificates on Alpine" content="A ruby:3.3-alpine image doesn't ship CA certificates by default — Net::HTTP over HTTPS fails silently (or crashes the Jekyll process at startup) until the ca-certificates package is installed in the Dockerfile." %}
+{% include callout.html type="warning" title="Building in an Alpine container" content="HTTPS requests need the `ca-certificates` package. If it is missing, the request fails, the build carries on and the number stays empty." %}
 
-## Template side
+## Step 2: refresh it in the browser
 
-The widget just reads a value that's already been computed — no script, no network call on the visitor's side:
+A number written at build time ages until the next deployment. The public counter allows requests from other sites (`Access-Control-Allow-Origin: *`), so a few lines are enough to update it:
 
-```liquid
-{% raw %}<div class="stat-card">
-  {% if site.goatcounter_visitors %}
-    {% if site.goatcounter_visitors >= 1000 %}
-      <div class="stat-value">{{ site.goatcounter_visitors | divided_by: 1000.0 | round: 1 }}k</div>
-    {% else %}
-      <div class="stat-value">{{ site.goatcounter_visitors }}</div>
-    {% endif %}
-  {% else %}
-    <div class="stat-value">—</div>
-  {% endif %}
-  <div class="stat-label">Visitors / month</div>
-</div>{% endraw %}
+```javascript
+var el = document.getElementById('stat-visitors');
+fetch('https://MYCODE.goatcounter.com/counter/TOTAL.json?start=month')
+  .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  .then(function(d) {
+    var digits = String(d.count).replace(/\D/g, '');
+    if (digits) el.textContent = digits;
+  })
+  .catch(function() { /* blocked or offline: keep the number from the build */ });
 ```
 
-## Configuration
+If the request fails, the number from the build stays in place. The site's security policy must allow it, with `https://MYCODE.goatcounter.com` in `connect-src`.
 
-```yaml
-# _config.yml
-analytics:
-  goatcounter_code: "mycode"
+## Why it still showed nothing
+
+The code was right, and the counter stayed empty. The cause was in front of the site, twice.
+
+### The reverse proxy replaced the security policy
+
+Apache was sending the correct `Content-Security-Policy` header. HAProxy, in front of it, overwrote it with a generic one, stricter, that did not know GoatCounter. Comparing the two answers shows it at once:
+
+```bash
+# straight from the container, then through the public address
+curl -sI http://localhost:4000/ | grep -i content-security-policy
+curl -sI https://mydomain.com/  | grep -i content-security-policy
 ```
 
-{% include screenshot.html src="/assets/images/posts/goatcounter/01-dashboard.png" alt="GoatCounter dashboard" caption="The GoatCounter dashboard the count comes from" %}
+`set-header` always replaces. The rule now adds a policy only when the application did not send its own:
+
+```haproxy
+http-after-response set-header Content-Security-Policy "default-src 'self'" if host_main { res.hdr(Content-Type) -m beg text/html } !{ res.hdr(Content-Security-Policy) -m found }
+```
+
+That one line was also blocking the comments and WebAssembly.
+
+### Pi-hole blocked the domain
+
+GoatCounter is on common blocklists, since it is an audience tool. On my network, its address resolved to `0.0.0.0`, both for my browser and for the server building the site:
+
+```bash
+getent hosts MYCODE.goatcounter.com     # 0.0.0.0 = blocked
+docker exec -it pihole pihole allow MYCODE.goatcounter.com
+```
+
+Visitors who use a blocker are still not counted, and that is their choice: the figure is a trend, not an exact audience.
 
 ## Checking
 
 ```bash
-docker compose -f docker-compose.public.yml up -d --build
-docker logs infops-public | grep -i goatcounter   # no error = OK
+# the number is in the page itself
+curl -s https://mydomain.com/ | grep -A3 'id="stat-visitors"'
 
-curl -s http://localhost:4000/ | grep -A3 "Visitors / month"
-# → the number must appear directly in the HTML, not "—"
+# the endpoint answers from the server that builds the site
+curl -s -o /dev/null -w '%{http_code}\n' "https://MYCODE.goatcounter.com/counter/TOTAL.json?start=month"
 ```
 
-{% include screenshot.html src="/assets/images/posts/goatcounter/02-visitors-widget.png" alt="Visitors per month stat on the home page" caption="The **Visitors / month** stat, already in the HTML when the page loads" %}
+`200` is good, `403` means the setting is off, and `000` means the network blocks it.
 
 ## Result
 
-- No browser-side network call: no CORS, no blocker, no 499 possible.
-- The number is already in the HTML by the time the page reaches the visitor.
-- Deliberate trade-off: the value only updates on the next build/reload, not in real time — more than enough for a monthly counter.
+- The number covers the whole site, over the last month.
+- It is in the HTML from the start, then refreshed when the browser is allowed to.
+- When a header looks wrong, compare what the application sends with what the visitor receives before touching the code.

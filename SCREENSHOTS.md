@@ -50,7 +50,7 @@ Drop the file at the exact path, commit, then `./scripts/deploy.sh all`.
 
 - [ ] `assets/images/posts/haproxy/01-custom-404.png` — Custom error page served by HAProxy
 
-## Adding a GoatCounter visitor counter to a Jekyll site without a browser-side request
+## A GoatCounter visitor counter on a Jekyll site: built in, then refreshed
 `_posts/2026-07-07-goatcounter-jekyll-build-time.md`
 
 - [ ] `assets/images/posts/goatcounter/01-dashboard.png` — GoatCounter dashboard
