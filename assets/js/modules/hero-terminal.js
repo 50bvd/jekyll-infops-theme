@@ -300,6 +300,8 @@
       if (_isFs)     { e.preventDefault(); isPhone() ? closeTerminal() : exitFullscreen(); return; }
     }
     if (e.key === 'Tab') {
+      // Nothing to complete, or going back: let the focus leave the terminal
+      if (e.shiftKey || !input.value.trim()) return;
       e.preventDefault(); autocomplete(); return;
     }
     if (e.key === 'ArrowUp') {
@@ -924,19 +926,18 @@
     if (role && role !== 'YOUR_ROLE') info.push('Role:   ' + role);
     if (line1) info.push(line1);
     if (line2) info.push(line2);
+    // "Label: value" → values in the same column, whatever the spacing in _config.yml
+    info = info.map(function(l) {
+      var m = /^([^\s:]{1,7}:)\s+(.*)$/.exec(l);
+      return m ? (m[1] + '        ').slice(0, 8) + m[2] : l;
+    });
 
-    var image = safeImageUrl(metaVal('term-boot-image'));
-    if (image) {
-      // Logo image on the left, info lines on the right
-      var row  = document.createElement('div');
-      row.className = 'term-neofetch';
-      var img  = document.createElement('img');
-      img.className = 'term-neofetch-logo';
-      img.src = image;
-      img.alt = metaVal('term-boot-image-alt') || '';
-      img.decoding = 'async';
-      img.addEventListener('load', function() { output.scrollTop = output.scrollHeight; });
-      var col  = document.createElement('div');
+    // Two real columns, logo then info lines: the info stays aligned whatever
+    // the width of the logo's characters in the visitor's font
+    function columns(logoEl, cls) {
+      var row = document.createElement('div');
+      row.className = 'term-neofetch' + cls;
+      var col = document.createElement('div');
       col.className = 'term-neofetch-info';
       info.forEach(function(l) {
         var d = document.createElement('div');
@@ -944,15 +945,25 @@
         d.textContent = l;
         col.appendChild(d);
       });
-      row.appendChild(img); row.appendChild(col);
+      row.appendChild(logoEl); row.appendChild(col);
       output.appendChild(row);
+    }
+
+    var image = safeImageUrl(metaVal('term-boot-image'));
+    if (image) {
+      var img  = document.createElement('img');
+      img.className = 'term-neofetch-logo';
+      img.src = image;
+      img.alt = metaVal('term-boot-image-alt') || '';
+      img.decoding = 'async';
+      img.addEventListener('load', function() { output.scrollTop = output.scrollHeight; });
+      columns(img, '');
     } else {
       // ASCII art: custom from config or default logo
       var customAscii = metaVal('term-boot-ascii');
       var logo;
       if (customAscii && customAscii.indexOf('YOUR_ASCII') === -1 && customAscii.trim() !== '') {
         logo = customAscii.split('\n');
-        while (logo.length < 3) logo.push('');
       } else {
         logo = [
           '     _______      ',
@@ -965,14 +976,17 @@
           '  `-=========-`() '
         ];
       }
-      var PAD = Math.max.apply(null, logo.map(function(l) { return l.length; })) + 2;
-      var pad = function(str, n) { var o = str || ''; while (o.length < n) o += ' '; return o.slice(0, n); };
-      var rows = Math.max(logo.length, info.length);
-      // On narrow phones the side-by-side layout wraps badly → info only
-      var narrow = output.clientWidth && output.clientWidth < 420;
-      for (var i = 0; i < rows; i++) {
-        if (narrow) { if (info[i]) printLine(info[i], 'term-out-ascii'); }
-        else printLine(pad(logo[i] || '', PAD) + (info[i] || ''), 'term-out-ascii');
+      // On narrow phones: info only
+      if (output.clientWidth && output.clientWidth < 420) {
+        info.forEach(function(l) { printLine(l, 'term-out-ascii'); });
+      } else {
+        var art = document.createElement('div');
+        art.className = 'term-neofetch-ascii term-out-ascii';
+        art.setAttribute('aria-hidden', 'true');
+        art.textContent = logo.join('\n').replace(/\s+$/, '');
+        columns(art, ' is-ascii');
+        // no room for both side by side: keep the info
+        if (art.nextSibling.offsetTop > art.offsetTop) art.remove();
       }
     }
 

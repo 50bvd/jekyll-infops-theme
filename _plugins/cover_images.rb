@@ -11,8 +11,15 @@
 #     a PNG copy is also produced and used for Open Graph / Twitter cards,
 #     since social networks don't accept SVG.
 #
+# Two styles, theme_config.covers.style:
+#   · title   (default) the full title, the tags and the date;
+#   · keyword one big word, a subtitle and a colour per subject. The word is the
+#     first tag and the subtitle the next three; a post can choose its own:
+#     cover_title: "PI-HOLE 6", cover_subtitle: "DNS · Smart TV", cover_color: "#e94560"
+#
 # Exposes page.cover, page.cover_light and page.cover_generated to templates
 # (see _includes/cover.html). Config: theme_config.covers (see _config.yml).
+require "base64"
 require "cgi"
 require "fileutils"
 require "open3"
@@ -34,6 +41,14 @@ module InfopsCovers
       tag_border: "rgba(37,99,235,0.3)", g1: "#2563eb", g2: "#7c3aed", g3: "#0891b2"
     }
   }.freeze
+
+  # "keyword" style: colours, and the words written in capitals in the subtitle
+  COLORS = %w[#3b82f6 #ef4444 #10b981 #f39237 #a855f7 #0ea5e9 #eab308 #e94560 #2dd4bf].freeze
+  ACRONYMS = %w[ad api aws cli cpu css dkim dmarc dns gpu html http https imap ios ip ips isms jwt k8s kms
+                kvm ldap lxc mqtt nas nfs pbs pdf php raid rhel seo sftp sql spf ssd ssh ssl sso sssd tcp tls
+                tv udp vm vpn waf xml yaml zfs].freeze
+  # JetBrains Mono (basic Latin), embedded: an SVG shown by <img> cannot load a font
+  FONT = File.join(__dir__, "cover_font.woff2")
 
   module_function
 
@@ -124,6 +139,64 @@ module InfopsCovers
     SVG
   end
 
+  def hex(color, factor = 1.0, base = [0, 0, 0])
+    rgb = color.delete("#").scan(/../).map { |h| h.to_i(16) }
+    "rgb(#{rgb.zip(base).map { |v, b| (b + v * factor).round.clamp(0, 255) }.join(',')})"
+  end
+
+  def label(tag)
+    tag.to_s.split(/[-_\s]+/).map { |w| ACRONYMS.include?(w.downcase) ? w.upcase : w[0].to_s.upcase + w[1..].to_s }.join(" ")
+  end
+
+  def font_face
+    @font_face ||= if File.file?(FONT)
+                     data = Base64.strict_encode64(File.binread(FONT))
+                     "<style>@font-face{font-family:'Cover Mono';font-weight:400 800;src:url(data:font/woff2;base64,#{data})}</style>"
+                   else
+                     ""
+                   end
+  end
+
+  def keyword_svg(site, post, theme)
+    tags    = Array(post.data["tags"]).map(&:to_s)
+    word    = (post.data["cover_title"] || tags.first&.tr("-_", "  ") || post.data["title"]).to_s.upcase
+    parts   = tags.drop(post.data["cover_title"] ? 0 : 1).reject { |t| label(t).casecmp?(word) }.first(3).map { |t| label(t) }
+    parts.pop while parts.length > 1 && parts.join(" · ").length > 35
+    sub     = (post.data["cover_subtitle"] || parts.join(" · ")).to_s
+    color   = post.data["cover_color"].to_s
+    color   = COLORS[word.sum % COLORS.length] unless color.match?(/\A#\h{6}\z/)
+    host    = site.config["url"].to_s.sub(%r{\Ahttps?://}, "").sub(%r{/\z}, "")
+    host    = site.config["title"].to_s if host.empty?
+
+    light   = theme == "light"
+    accent  = light ? hex(color, 0.72) : color
+    bg      = light ? ["#f8fafc", "#e2e8f0"] : ["rgb(9,13,23)", hex(color, 0.13, [9, 9, 9])]
+    # monospace: 0.6 em per character; the text stops before the circles (x = 850)
+    fit     = ->(text, max) { [max, (770 / (0.6 * [text.length, 1].max)).floor].min }
+    dots    = (0..7).flat_map { |i| (0..5).map { |j| %(<circle cx="#{890 + 35 * i}" cy="#{410 + 35 * j}" r="2.5"/>) } }.join
+    font    = "'Cover Mono', 'JetBrains Mono', 'DejaVu Sans Mono', monospace"
+
+    <<~SVG
+      <svg xmlns="http://www.w3.org/2000/svg" width="#{W}" height="#{H}" viewBox="0 0 #{W} #{H}" role="img" aria-label="#{esc(post.data["title"])}">
+        <defs>
+          #{font_face}
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#{bg[0]}"/><stop offset="1" stop-color="#{bg[1]}"/>
+          </linearGradient>
+        </defs>
+        <rect width="#{W}" height="#{H}" fill="url(#bg)"/>
+        <rect width="8" height="#{H}" fill="#{accent}"/>
+        <g fill="none" stroke="#{accent}" stroke-width="2.5"><circle cx="1020" cy="210" r="150"/><circle cx="1020" cy="210" r="95"/></g>
+        <g fill="#{accent}" fill-opacity="0.3">#{dots}</g>
+        <g font-family="#{font}">
+          <text x="80" y="290" font-size="#{fit.call(word, 88)}" font-weight="800" fill="#{accent}">#{esc(word)}</text>
+          <text x="82" y="355" font-size="#{fit.call(sub, 36)}" fill="#{light ? '#1f2937' : '#e6edf3'}">#{esc(sub)}</text>
+          <text x="82" y="405" font-size="24" fill="#{light ? '#5b6472' : '#8b949e'}">#{esc(host)}</text>
+        </g>
+      </svg>
+    SVG
+  end
+
   def rsvg?
     return @rsvg unless @rsvg.nil?
     @rsvg = system("command -v rsvg-convert >/dev/null 2>&1")
@@ -150,7 +223,7 @@ module InfopsCovers
         name = post.basename_without_ext
         %w[dark light].each do |theme|
           page = Jekyll::PageWithoutAFile.new(site, site.source, OUT_DIR, "#{name}-#{theme}.svg")
-          page.content = InfopsCovers.svg(site, post, theme)
+          page.content = cfg["style"] == "keyword" ? InfopsCovers.keyword_svg(site, post, theme) : InfopsCovers.svg(site, post, theme)
           page.data["layout"] = nil
           page.data["sitemap"] = false
           site.pages << page

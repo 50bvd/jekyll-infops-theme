@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Keyboard: Tab leaves the terminal** when the command line is empty (Shift+Tab always does); with text, it still completes the command.
+- **Second style of generated covers**: `theme_config.covers.style: keyword` draws one big word, a subtitle and a colour per subject instead of the full title. Per post: `cover_title`, `cover_subtitle`, `cover_color`.
+- **Disqus readable in the dark theme**: with a system in dark mode, browsers painted a white background behind its light text.
+- **ASCII art and diagrams aligned**: JetBrains Mono now comes with its box drawing, block and arrow characters (7 KB, downloaded only when used); before, they came from another font of a different width. The terminal's welcome banner uses two real columns, so the system info stays aligned in any font.
 - **GoatCounter fixed**: "Visitors / month" now reads the counter of the whole site (`TOTAL`, last 30 days), at build time (`_plugins/goatcounter_stats.rb`), then refreshed in the browser. It called an API that always needs a token. Requires GoatCounter → Settings → "Allow adding visitor counts on your website". `count.js` is self-hosted.
 - **Interface**: the progress ring of the back-to-top button follows its edge exactly; the menu collapses below 1080px instead of pushing the search off screen on tablets; nav links and search are on the same line; the floating buttons no longer cover the end of the footer; footer titles are cut after two lines, not in the middle of a word; tables fill the page width; `terminal.html` keeps the first line's indentation (diagrams).
 - **Sidebar**: the most used tags only (`theme_config.tags_count`, 24), then a link to all of them. Footer hosting badge: `footer.hosting`, `footer.hosting_icon`.
