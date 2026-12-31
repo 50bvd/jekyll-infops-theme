@@ -266,4 +266,4 @@ Security problems: please report them privately, see [SECURITY.md](.github/SECUR
 
 ## License
 
-[MIT](LICENSE) © 2026 [50bvd](https://github.com/50bvd). The GBA emulator core (gpSP, `assets/vendor/gpsp/`, `tools/gba-emulator/`) is GPL-2.0.
+[MIT](LICENSE) © 2026 [50bvd](https://github.com/50bvd). The GBA emulator core (gpSP, `assets/vendor/gpsp/`, `tools/gba-emulator/`) is GPL-2.0, and so is the Doom engine (`assets/vendor/doom/`, `tools/doom/`); its game data, Freedoom, is under a BSD licence.

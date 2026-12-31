@@ -44,9 +44,33 @@
 }
 
 // --------------------------------------------------------------------------
-// Tags page
+// Post page: single column, max-width for readability
 // --------------------------------------------------------------------------
-.tag-section { margin-bottom: 3rem; }
+.post-container { max-width: 860px; margin: 0 auto; padding: 2rem; }
+@media (max-width: 768px) { .post-container { padding: 1rem; } }
+
+// --------------------------------------------------------------------------
+// Title block of the list pages (tags, archives)
+// --------------------------------------------------------------------------
+.page-header {
+  margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-color);
+  h1 { display: flex; align-items: center; gap: .6rem; color: var(--accent-blue); }
+  p  { color: var(--text-secondary); margin: 0; }
+}
+
+// --------------------------------------------------------------------------
+// Tags page (and the tags of the archives)
+// --------------------------------------------------------------------------
+.tags-cloud--page { margin-bottom: 3rem; align-items: center; }
+.archive-tags { margin-left: auto; display: flex; gap: .3rem; flex-shrink: 0; .tag { font-size: .72rem; padding: .12rem .5rem; } }
+.tag-section {
+  margin-bottom: 3rem; scroll-margin-top: calc(var(--navbar-h, 4rem) + 1rem);
+  h2 {
+    color: var(--accent-blue); display: flex; align-items: center; gap: .5rem;
+    padding-bottom: .6rem; margin-bottom: 1.2rem; border-bottom: 1px solid var(--border-color);
+    small { font-size: .85rem; color: var(--text-muted); font-weight: 400; }
+  }
+}
 .tag-count { opacity: .6; font-size: .7rem; }
 .tag-post-list {
   list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .5rem;

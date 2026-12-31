@@ -48,10 +48,11 @@ Before opening the pull request:
   without a good reason.
 - Repository content (code, comments, docs, commits) is written in English.
 
-## GBA emulator
+## Emulators (GBA, Doom)
 
 `assets/vendor/gpsp/` is generated: change `tools/gba-emulator/` and run
 `./tools/gba-emulator/build.sh` (Emscripten), then commit the new build.
+Same for `assets/vendor/doom/`, built by `./tools/doom/build.sh`.
 gpSP and the frontend are GPL-2.0; the rest of the theme is MIT.
 
 ## Security

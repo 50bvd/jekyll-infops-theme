@@ -20,8 +20,8 @@ you see, and the browser / server setup when relevant.
 
 - the theme itself: layouts, includes, JavaScript, the generated
   Content-Security-Policy, the Apache / nginx / Docker configurations;
-- the terminal's GBA emulator frontend (`assets/js/terminal-commands/gba*.js`,
-  `tools/gba-emulator/`). Bugs in gpSP itself belong upstream
+- the terminal's emulator frontends (`assets/js/terminal-commands/{emu-*,gba*,doom}.js`,
+  `tools/gba-emulator/`, `tools/doom/`). Bugs in gpSP or Doom themselves belong upstream
   (https://github.com/libretro/gpsp), but reports are welcome here too.
 
 Third-party services a site enables (Disqus, GoatCounter…) are out of scope.

@@ -14,8 +14,10 @@
 *.ttf   binary
 *.wasm  binary
 *.gba   binary
+*.gz    binary
 *.zip   binary
 
 # Generated / third-party code: hidden from diffs and language stats
 assets/vendor/**          linguist-vendored
 assets/vendor/gpsp/*.js   linguist-generated -diff
+assets/vendor/doom/*.js   linguist-generated -diff

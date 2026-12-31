@@ -18,12 +18,10 @@
 
     var posts  = [];
     var ready  = false;
-    var error  = false;
 
     // ── Load search index ──────────────────────────────────────────────────
     function loadIndex(cb) {
       if (ready)  { cb(); return; }
-      if (error)  { return; }
 
       fetch(jsonUrl)
         .then(function(res) {
@@ -41,7 +39,7 @@
           cb();
         })
         .catch(function(err) {
-          error = true;
+          // not remembered: the next keystroke tries again
           console.error('[search] Failed to load ' + jsonUrl + ':', err);
           var home = (document.querySelector('.navbar-brand a') || {}).href || '/';
           resultsDiv.innerHTML =

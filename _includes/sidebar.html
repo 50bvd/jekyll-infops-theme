@@ -65,7 +65,7 @@
       <div class="tags-cloud">
         {% assign sorted_tags = site.tags | sort %}
         {% for tag in sorted_tags %}
-          <a href="{{ '/tags/#' | append: tag[0] | slugify | relative_url }}" class="tag">
+          <a href="{{ tag[0] | slugify | prepend: '/tags/#' | relative_url }}" class="tag">
             {{ tag[0] }}
           </a>
         {% endfor %}

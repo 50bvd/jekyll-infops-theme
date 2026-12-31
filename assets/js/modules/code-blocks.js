@@ -116,20 +116,12 @@ window.Prism.manual = true;
       copyBtn.textContent = 'copy';
       copyBtn.setAttribute('aria-label', 'Copy code');
       copyBtn.addEventListener('click', function() {
-        function ok() {
-          copyBtn.textContent = 'copied!'; copyBtn.classList.add('copied');
+        function show(label, cls) {
+          copyBtn.textContent = label; copyBtn.classList.toggle('copied', !!cls);
           setTimeout(function() { copyBtn.textContent = 'copy'; copyBtn.classList.remove('copied'); }, 2000);
         }
-        var txt = rawText;
-        if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(txt).then(ok).catch(fallback); }
-        else fallback();
-        function fallback() {
-          var ta = document.createElement('textarea');
-          ta.value = txt; ta.style.cssText = 'position:fixed;opacity:0';
-          document.body.appendChild(ta); ta.select();
-          try { document.execCommand('copy'); } catch(e) {}
-          document.body.removeChild(ta); ok();
-        }
+        // copyText(): modules/notifications.js
+        copyText(rawText).then(function() { show('copied!', true); }, function() { show('failed'); });
       });
 
       header.appendChild(langSpan);
