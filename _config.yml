@@ -137,6 +137,8 @@ theme_config:
   # rsvg-convert is installed — it is in the Docker image).
   covers:
     enabled:       true
+    style:         "title"  # title | keyword (one big word, a colour per subject; per post:
+                            # cover_title, cover_subtitle, cover_color: "#rrggbb")
     show_on_cards: true
     show_on_posts: true
     png:           true
