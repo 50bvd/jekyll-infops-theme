@@ -8,10 +8,11 @@
 {% if jekyll.environment == "production" %}
 {% assign a = site.analytics %}
 
-{% comment %}── 1. GoatCounter ────────────────────────────────────────────{% endcomment %}
+{% comment %}── 1. GoatCounter ────────────────────────────────────────────
+   count.js is self-hosted (assets/vendor/goatcounter/): one less third party {% endcomment %}
 {% if a.goatcounter_code and a.goatcounter_code != "" %}
 <script data-goatcounter="https://{{ a.goatcounter_code | url_encode }}.goatcounter.com/count"
-        async src="https://gc.zgo.at/count.js"></script>
+        async src="{{ '/assets/vendor/goatcounter/count.js' | relative_url }}"></script>
 {% endif %}
 
 {% comment %}── 2. Google Analytics 4 ──────────────────────────────────────{% endcomment %}

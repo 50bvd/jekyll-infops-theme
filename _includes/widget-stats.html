@@ -1,11 +1,9 @@
 {% comment %}
-  widget-stats.html
-  ─────────────────────────────────────────────────────────────────────────────
-  GoatCounter: the "Visitors" figure is fetched by
-  assets/js/modules/goatcounter-widget.js from the public stats API
-  (GoatCounter → Settings → "Allow public access to stats"). Without public
-  stats it shows a link to the dashboard instead.
-  ─────────────────────────────────────────────────────────────────────────────
+  widget-stats.html — "Site Stats" sidebar widget. Styles: _sass/_components.scss
+  Visitors: GoatCounter, whole site, last 30 days. Written at build time
+  (_plugins/goatcounter_stats.rb), then refreshed in the browser
+  (assets/js/modules/goatcounter-widget.js). Needs GoatCounter → Settings →
+  "Allow adding visitor counts on your website".
 {% endcomment %}
 {% assign a = site.analytics %}
 
@@ -25,17 +23,8 @@
         <div class="stat-label">Tags</div>
       </div>
       <div class="stat-card">
-        {% if site.goatcounter_visitors %}
-          {% comment %} Build-time count (_plugins/goatcounter_stats.rb) {% endcomment %}
-          {% if site.goatcounter_visitors >= 1000 %}
-            <div class="stat-value">{{ site.goatcounter_visitors | divided_by: 1000.0 | round: 1 }}k</div>
-          {% else %}
-            <div class="stat-value">{{ site.goatcounter_visitors }}</div>
-          {% endif %}
-        {% else %}
-          {% comment %} Fallback: fetched in the browser by assets/js/modules/goatcounter-widget.js {% endcomment %}
-          <div class="stat-value" id="stat-visitors"{% if a.goatcounter_code and a.goatcounter_code != "" %} data-goatcounter="{{ a.goatcounter_code | escape }}"{% endif %}>—</div>
-        {% endif %}
+        {% assign visitors = site.goatcounter_visitors %}
+        <div class="stat-value" id="stat-visitors"{% if a.goatcounter_code and a.goatcounter_code != "" %} data-goatcounter="{{ a.goatcounter_code | escape }}"{% endif %}>{% if visitors >= 1000 %}{{ visitors | divided_by: 1000.0 | round: 1 }}k{% elsif visitors %}{{ visitors }}{% else %}—{% endif %}</div>
         <div class="stat-label">Visitors / month</div>
       </div>
       <div class="stat-card">
@@ -91,56 +80,3 @@
 
   </div>
 </div>
-
-
-
-<style>
-.stat-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:.7rem; margin-bottom:.9rem; }
-.stat-card {
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: .8rem .5rem;
-  text-align: center;
-}
-.stat-value {
-  font-size: 1.35rem;
-  font-weight: 800;
-  font-family: var(--font-mono);
-  background: var(--gradient-primary);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  line-height: 1.1;
-  margin-bottom: .2rem;
-  min-height: 1.6rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.stat-label { font-size:.65rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:.05em; }
-.stat-loading {
-  display:inline-block; width:.8rem; height:.8rem;
-  border:2px solid var(--border-color);
-  border-top-color:var(--accent-blue);
-  border-radius:50%;
-  animation:gc-spin .7s linear infinite;
-}
-@keyframes gc-spin { to { transform:rotate(360deg); } }
-.stat-link { font-size:.7rem; color:var(--accent-blue); text-decoration:none; -webkit-text-fill-color: var(--accent-blue); }
-.analytics-links { display:flex; flex-direction:column; gap:.4rem; }
-.ga-link {
-  display:flex; align-items:center; gap:.5rem;
-  padding:.5rem .9rem;
-  background:rgba(88,166,255,.07);
-  border:1px solid rgba(88,166,255,.18);
-  border-radius:var(--radius-md);
-  color:var(--accent-blue);
-  font-size:.8rem; font-weight:600; text-decoration:none;
-  transition:all var(--transition-fast);
-}
-.ga-ext { font-size:.6rem; margin-left:auto; opacity:.6; }
-.ga-link:hover { background:rgba(88,166,255,.15); transform:translateY(-1px); color:var(--accent-blue-hover); }
-.ga-link--google { background:rgba(234,67,53,.07); border-color:rgba(234,67,53,.2); color:#ea4335; }
-.ga-link--google:hover { background:rgba(234,67,53,.14); color:#d62516; }
-</style>

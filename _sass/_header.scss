@@ -48,7 +48,7 @@
   flex: 1;
   justify-content: flex-end;
 }
-.navbar-nav { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+.navbar-nav { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; li { margin: 0; } }
 .nav-link {
   display: flex;
   align-items: center;
@@ -200,7 +200,9 @@
 .navbar-toggle.active .hamburger:nth-child(2) { opacity: 0; transform: scaleX(0); }
 .navbar-toggle.active .hamburger:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
 
-@media (max-width: 768px) {
+// Burger menu as soon as logo + links + search no longer fit on one line
+// (same breakpoint in assets/js/modules/navbar.js)
+@media (max-width: 1080px) {
   .navbar-container { padding: 0.85rem 1rem; }
   .navbar-toggle { display: flex; }
   .navbar-menu {

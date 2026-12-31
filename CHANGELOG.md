@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **GoatCounter fixed**: "Visitors / month" now reads the counter of the whole site (`TOTAL`, last 30 days), at build time (`_plugins/goatcounter_stats.rb`), then refreshed in the browser. It called an API that always needs a token. Requires GoatCounter → Settings → "Allow adding visitor counts on your website". `count.js` is self-hosted.
+- **Interface**: the progress ring of the back-to-top button follows its edge exactly; the menu collapses below 1080px instead of pushing the search off screen on tablets; nav links and search are on the same line; the floating buttons no longer cover the end of the footer; footer titles are cut after two lines, not in the middle of a word; tables fill the page width; `terminal.html` keeps the first line's indentation (diagrams).
+- **Sidebar**: the most used tags only (`theme_config.tags_count`, 24), then a link to all of them. Footer hosting badge: `footer.hosting`, `footer.hosting_icon`.
+- **WebAssembly blocked**: one line in the terminal instead of three, and the blocking policy names the culprit in every browser.
 - **Doom in the terminal**: `doom` plays episode 1 of Freedoom (free game, ~5 MB, downloaded on Play) or your own `doom.wad` / `doom2.wad`, which never leaves the browser. Mouse, keyboard and touch controls, OPL music, saved games kept in the browser. Engine: doomgeneric compiled to WebAssembly, `tools/doom/`.
 - **WebAssembly loading made robust** (`emu-core.js`, shared by `gba` and `doom`): every failure (blocked, damaged file, refused instantiation) now falls through page → worker → JavaScript instead of hanging. Sound runs on the audio thread (AudioWorklet). Closing the window during a download cancels it; keys no longer stay pressed after Alt+Tab. Phones only download an emulator when it is used.
 - **Tag links fixed**: they all led to a 404 (`/tags-docker` instead of `/tags/#docker`). Tags in the archives and related posts are links too.

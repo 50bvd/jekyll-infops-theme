@@ -9,6 +9,7 @@ under a strict CSP, offline, and without sending visitors' IPs to third parties.
 | Prism | 1.30.0 | npm `prismjs` (core, autoloader plugin, `components/*.min.js`, themes) | MIT, `prism/LICENSE` |
 | Inter (variable) | 5.3.0 | npm `@fontsource-variable/inter` (`latin` + `latin-ext`, `wght-normal`) | SIL OFL 1.1, `fonts/LICENSE-inter.txt` |
 | JetBrains Mono (variable) | 5.3.0 | npm `@fontsource-variable/jetbrains-mono` (same subsets) | SIL OFL 1.1, `fonts/LICENSE-jetbrains-mono.txt` |
+| GoatCounter `count.js` | 2026-12-31 | GitHub `arp242/goatcounter` (`public/count.js`) | ISC (header of the file) |
 
-Files are copied unmodified from the npm packages (the `@font-face` rules live in `_sass/_fonts.scss`). To update:
+Files are copied unmodified from their source (the `@font-face` rules live in `_sass/_fonts.scss`). To update:
 `npm pack <package>@<version>`, extract, and replace the files here.

@@ -77,9 +77,9 @@
         <ul class="footer-links">
           {% for post in site.posts limit:4 %}
             <li>
-              <a href="{{ post.url | relative_url }}">
+              <a href="{{ post.url | relative_url }}" class="footer-post">
                 <i class="fas fa-file-alt" aria-hidden="true"></i>
-                {{ post.title | truncate: 38 }}
+                <span>{{ post.title }}</span>
               </a>
             </li>
           {% endfor %}
@@ -101,7 +101,7 @@
             <i class="fas fa-gem" aria-hidden="true"></i> Jekyll 4
           </span>
           <span class="stack-badge">
-            <i class="fab fa-github" aria-hidden="true"></i> GitHub Pages
+            <i class="{{ tc.footer.hosting_icon | default: 'fab fa-github' }}" aria-hidden="true"></i> {{ tc.footer.hosting | default: "GitHub Pages" }}
           </span>
         </div>
       </div>
