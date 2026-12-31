@@ -1,4 +1,4 @@
-# Security policy
+# Security Policy
 
 ## Supported versions
 
@@ -6,15 +6,12 @@ Only the latest release of the theme (the `main` branch) receives fixes.
 
 ## Reporting a vulnerability
 
-Please **do not open a public issue** for a security problem.
+**Do not open a public issue.** Report it privately through
+[GitHub Security Advisories](https://github.com/50bvd/jekyll-infops-theme/security/advisories/new).
 
-Use GitHub's private reporting instead: **Security → Report a vulnerability**
-on this repository. You will get an answer within a few days; once a fix is
-released, the report is published as a security advisory (with credit, if you
-wish).
-
-Useful details: the affected file or feature, how to reproduce it, the impact
-you see, and the browser / server setup when relevant.
+Please include the affected file or feature, the browser or server setup when relevant and the steps to reproduce.
+You should receive an answer within 7 days. Once a fix is released, the advisory is published
+and you are credited unless you prefer otherwise.
 
 ## Scope
 

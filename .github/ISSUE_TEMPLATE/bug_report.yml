@@ -1,12 +1,16 @@
 name: Bug report
-description: Something in the theme does not work as expected
+description: Something does not work as expected
 labels: [bug]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report! Please remove any personal data before pasting logs or screenshots.
   - type: textarea
     id: what
     attributes:
-      label: What happens
-      description: What you did, what you expected, what happened instead.
+      label: What happened?
+      description: What did you do, what did you expect, what happened instead?
     validations:
       required: true
   - type: textarea
@@ -16,6 +20,7 @@ body:
       placeholder: |
         1. Open …
         2. Click …
+        3. See …
     validations:
       required: true
   - type: input
@@ -23,6 +28,8 @@ body:
     attributes:
       label: Theme version or commit
       placeholder: "1.6.6"
+    validations:
+      required: true
   - type: input
     id: browser
     attributes:

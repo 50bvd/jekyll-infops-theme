@@ -1,19 +1,14 @@
-# jekyll-infops-theme
+# 🖥️ jekyll-infops-theme
 
-> A modern, feature-rich Jekyll theme for DevOps, SysOps and infrastructure engineers.
-
-[![Jekyll](https://img.shields.io/badge/Jekyll-4.4-red?logo=jekyll)](https://jekyllrb.com)
+[![CI](https://github.com/50bvd/jekyll-infops-theme/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/50bvd/jekyll-infops-theme/actions/workflows/checks.yml)
+[![GitHub Pages](https://github.com/50bvd/jekyll-infops-theme/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/50bvd/jekyll-infops-theme/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-ready-brightgreen?logo=github)](https://pages.github.com)
-[![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker)](https://www.docker.com)
-[![Build](https://github.com/50bvd/jekyll-infops-theme/actions/workflows/pages.yml/badge.svg)](https://github.com/50bvd/jekyll-infops-theme/actions/workflows/pages.yml)
-[![Checks](https://github.com/50bvd/jekyll-infops-theme/actions/workflows/checks.yml/badge.svg)](https://github.com/50bvd/jekyll-infops-theme/actions/workflows/checks.yml)
+
+A modern, feature-rich Jekyll theme for DevOps, SysOps and infrastructure engineers.
 
 **Live demo:** https://50bvd.github.io/jekyll-infops-theme/
 
----
-
-## Features
+## ✨ Features
 
 - **Interactive terminal** — CRT-style hero terminal with 4 canvas games (Pong, Pac-Man, Snake, Tetris), `color` theming, fullscreen mode, and neofetch boot screen
 - **Canvas background** — animated particles connected by lines, cursor-reactive
@@ -33,9 +28,7 @@
 - **SEO-ready** — Open Graph, Twitter Cards via `jekyll-seo-tag`
 - **Docker-ready** — dev mode with livereload + prod mode with nginx
 
----
-
-## Quick Start
+## 🚀 Quick Start
 
 ### Option A — Local Ruby
 
@@ -64,9 +57,7 @@ docker compose up
 4. Go to **Settings → Pages → Source → GitHub Actions**
 5. Push — your site is live in ~2 minutes
 
----
-
-## Configuration
+## ⚙️ Configuration
 
 Edit `_config.yml`:
 
@@ -118,9 +109,7 @@ comments:
   utterances_repo: "your-username/your-repo"
 ```
 
----
-
-## Visual Customization
+## 🎨 Visual Customization
 
 Edit `_data/theme.yml` — no SCSS required:
 
@@ -145,9 +134,7 @@ color #FF6B35      # custom hex
 color reset        # back to theme default
 ```
 
----
-
-## Writing Posts
+## 📝 Writing Posts
 
 Create `_posts/YYYY-MM-DD-title.md`:
 
@@ -171,9 +158,7 @@ Content here.
 
 Types: `note` · `tip` · `info` · `warning` · `danger` · `success`
 
----
-
-## Terminal Commands
+## 🕹️ Terminal Commands
 
 Type `/help` in the terminal for the full list. Built-in commands:
 
@@ -190,9 +175,7 @@ Type `/help` in the terminal for the full list. Built-in commands:
 
 **Adding custom commands** — see [the docs post](_posts/2025-01-10-terminal-extending.md) or `/test/`.
 
----
-
-## Deploy to GitHub Pages
+## 🌐 Deploy to GitHub Pages
 
 The `.github/workflows/pages.yml` workflow builds and deploys automatically on every push to `main`.
 
@@ -202,9 +185,7 @@ The `.github/workflows/pages.yml` workflow builds and deploys automatically on e
 
 **Custom domain:** add a `CNAME` file at the repo root, configure your DNS.
 
----
-
-## Docker Production
+## 🐳 Docker Production
 
 ```bash
 docker compose -f docker-compose.prod.yml up -d --build
@@ -213,9 +194,7 @@ docker compose -f docker-compose.prod.yml up -d --build
 
 Production mode activates analytics scripts (`JEKYLL_ENV=production`).
 
----
-
-## Performance
+## ⚡ Performance
 
 - Icons: a Font Awesome subset with only the icons the site uses. After adding
   an icon, run `python3 tools/fontawesome/subset.py` (needs `pip install fonttools brotli`);
@@ -223,9 +202,7 @@ Production mode activates analytics scripts (`JEKYLL_ENV=production`).
 - Scripts are bundled at build time (`_data/js_bundles.yml`); add a new module
   there. `theme_config.js_bundles: false` loads the files one by one.
 
----
-
-## Project Structure
+## 🧱 Project structure
 
 ```
 jekyll-infops-theme/
@@ -255,16 +232,33 @@ jekyll-infops-theme/
 └── search.json                   # Search index template
 ```
 
+## 🤝 Contributing
+
+Contributions are welcome: bug reports, fixes, docs and ideas.
+
+- Read the [contribution guide](CONTRIBUTING.md). Pull requests target the **`main`** branch.
+- Security issue? See the [security policy](SECURITY.md). Please do not open a public issue.
+- Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+- See the [changelog](CHANGELOG.md) for what changed in each version.
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+The GBA emulator core (gpSP, `assets/vendor/gpsp/`, `tools/gba-emulator/`) is GPL-2.0, and so is the Doom engine (`assets/vendor/doom/`, `tools/doom/`); its game data, Freedoom, is under a BSD licence.
+
+## 👤 Author
+
+**Loup LIGNON KRASNIQI**
+- GitHub: [@50bvd](https://github.com/50bvd)
+- Email: loup.lk-pro@protonmail.ch
+
+## 🙏 Acknowledgments
+
+- Built with [Jekyll](https://jekyllrb.com/)
+- Emulators: [gpSP](https://github.com/libretro/gpsp) and doomgeneric, with the [Freedoom](https://freedoom.github.io/) game data
+- Icons from [Font Awesome](https://fontawesome.com/), code highlighting by [Prism](https://prismjs.com/)
+
 ---
 
-## Contributing
-
-Issues and pull requests are welcome: see [CONTRIBUTING.md](.github/CONTRIBUTING.md)
-(branches, local checks, style) and the [code of conduct](.github/CODE_OF_CONDUCT.md).
-Security problems: please report them privately, see [SECURITY.md](.github/SECURITY.md).
-
----
-
-## License
-
-[MIT](LICENSE) © 2026 [50bvd](https://github.com/50bvd). The GBA emulator core (gpSP, `assets/vendor/gpsp/`, `tools/gba-emulator/`) is GPL-2.0, and so is the Doom engine (`assets/vendor/doom/`, `tools/doom/`); its game data, Freedoom, is under a BSD licence.
+**⭐ Star this repo if you find it useful!**

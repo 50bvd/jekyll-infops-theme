@@ -1,15 +1,14 @@
-# Contributing
+# Contributing to jekyll-infops-theme
 
-Thanks for taking the time to contribute! Bug reports, fixes, docs and ideas
-are all welcome.
+Thanks for your interest! Bug reports, fixes, docs and ideas are all welcome.
 
 ## Branches
 
 | Branch | Role |
-|---|---|
-| `main` | the theme and its GitHub Pages demo. Protected: changes go through pull requests. |
-| `site/perso` | the author's own site (50bvd.com), built from `main`. Never merged into `main`. |
-| `feat/…`, `fix/…`, `perf/…`, `docs/…`, `chore/…` | short-lived branches for pull requests, deleted once merged. |
+|--------|------|
+| `main` | The theme and its GitHub Pages demo. Protected: changes go through pull requests. |
+| `site/perso` | The author's own site (50bvd.com), built from `main`. Never merged into `main`. |
+| `feature/<name>`, `fix/<name>`, `docs/<name>` | Your work, created from `main`, deleted once merged. |
 
 ## Workflow
 
@@ -57,8 +56,8 @@ gpSP and the frontend are GPL-2.0; the rest of the theme is MIT.
 
 ## Security
 
-Please report vulnerabilities privately, see [SECURITY.md](SECURITY.md).
+**Do not open a public issue** for a vulnerability, see the [security policy](SECURITY.md).
 
 ## Code of conduct
 
-Be kind and constructive, see [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+By participating you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).

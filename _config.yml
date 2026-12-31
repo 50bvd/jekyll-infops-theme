@@ -261,6 +261,8 @@ exclude:
   - "*.txt"
   - CHANGELOG.md
   - CONTRIBUTING.md
+  - CODE_OF_CONDUCT.md
+  - SECURITY.md
   - jekyll-infops-theme.gemspec
   # Deployment files — never published with the site
   - Dockerfile
