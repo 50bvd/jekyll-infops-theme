@@ -364,3 +364,53 @@
     .post-card-body { padding: 1.5rem; }
   }
 }
+
+// --------------------------------------------------------------------------
+// "Site Stats" widget (_includes/widget-stats.html)
+// --------------------------------------------------------------------------
+.stat-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:.7rem; margin-bottom:.9rem; }
+.stat-card {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: .8rem .5rem;
+  text-align: center;
+}
+.stat-value {
+  font-size: 1.35rem;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+  margin-bottom: .2rem;
+  min-height: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.stat-label { font-size:.65rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:.05em; }
+.analytics-links { display:flex; flex-direction:column; gap:.4rem; }
+.ga-link {
+  display:flex; align-items:center; gap:.5rem;
+  padding:.5rem .9rem;
+  background:rgba(88,166,255,.07);
+  border:1px solid rgba(88,166,255,.18);
+  border-radius:var(--radius-md);
+  color:var(--accent-blue);
+  font-size:.8rem; font-weight:600; text-decoration:none;
+  @include transition(var(--transition-fast));
+}
+.ga-ext { font-size:.6rem; margin-left:auto; opacity:.6; }
+.ga-link:hover { background:rgba(88,166,255,.15); transform:translateY(-1px); color:var(--accent-blue-hover); }
+.ga-link--google { background:rgba(234,67,53,.07); border-color:rgba(234,67,53,.2); color:#ea4335; }
+.ga-link--google:hover { background:rgba(234,67,53,.14); color:#d62516; }
+
+.widget-more {
+  display: inline-flex; align-items: center; gap: .4rem; margin-top: .9rem;
+  color: var(--accent-blue); font-size: .8rem; font-weight: 600; text-decoration: none;
+  i { font-size: .7rem; transition: transform var(--transition-fast); }
+  &:hover i { transform: translateX(3px); }
+}

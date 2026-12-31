@@ -13,13 +13,15 @@
   · Content is HTML-escaped: paste raw terminal text.
 {% endcomment %}
 {% assign _prompt = include.prompt | default: "user@host:~" %}
-{% assign _lines = include.content | strip | newline_to_br | split: "<br />" %}
+{% comment %} rstrip + skipping the leading blank lines: strip would also eat the first line's indentation {% endcomment %}
+{% assign _lines = include.content | rstrip | newline_to_br | split: "<br />" %}
+{% assign _started = false %}
 <figure class="term-shot">
   <div class="term-shot-bar" aria-hidden="true">
     <span class="term-shot-dots"><i></i><i></i><i></i></span>
     <span class="term-shot-title">{{ include.title | default: _prompt | escape }}</span>
   </div>
-  <pre class="term-shot-body"><code>{% for raw in _lines %}{% assign line = raw | strip_newlines %}{% assign head = line | slice: 0, 2 %}{% if head == "$ " %}<span class="ts-prompt">{{ _prompt | escape }}$</span> <span class="ts-cmd">{{ line | slice: 2, 10000 | escape }}</span>{% elsif head == "# " %}<span class="ts-prompt ts-root">{{ _prompt | replace: "~", "" | escape }}~#</span> <span class="ts-cmd">{{ line | slice: 2, 10000 | escape }}</span>{% elsif head == "! " %}<span class="ts-err">{{ line | slice: 2, 10000 | escape }}</span>{% else %}<span class="ts-out">{{ line | escape }}</span>{% endif %}
+  <pre class="term-shot-body"><code>{% for raw in _lines %}{% assign line = raw | strip_newlines %}{% assign _bare = line | strip %}{% if _bare != "" %}{% assign _started = true %}{% endif %}{% unless _started %}{% continue %}{% endunless %}{% assign head = line | slice: 0, 2 %}{% if head == "$ " %}<span class="ts-prompt">{{ _prompt | escape }}$</span> <span class="ts-cmd">{{ line | slice: 2, 10000 | escape }}</span>{% elsif head == "# " %}<span class="ts-prompt ts-root">{{ _prompt | replace: "~", "" | escape }}~#</span> <span class="ts-cmd">{{ line | slice: 2, 10000 | escape }}</span>{% elsif head == "! " %}<span class="ts-err">{{ line | slice: 2, 10000 | escape }}</span>{% else %}<span class="ts-out">{{ line | escape }}</span>{% endif %}
 {% endfor %}</code></pre>
   {% if include.caption %}<figcaption>{{ include.caption | markdownify | remove: "<p>" | remove: "</p>" | strip }}</figcaption>{% endif %}
 </figure>

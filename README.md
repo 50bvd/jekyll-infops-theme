@@ -110,7 +110,8 @@ theme_config:
     csp: true
 
 analytics:
-  goatcounter_code: "myblog"  # free, no cookies
+  goatcounter_code: "myblog"  # free, no cookies. Visitor number in the sidebar: enable
+                              # "Allow adding visitor counts on your website" in its settings
 
 comments:
   provider:        "utterances"

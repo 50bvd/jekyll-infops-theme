@@ -26,7 +26,7 @@
     });
 
     // Close when switching back to desktop layout
-    const mq = window.matchMedia('(min-width: 769px)');
+    const mq = window.matchMedia('(min-width: 1081px)');
     const onMq = () => { if (mq.matches) setOpen(false); };
     mq.addEventListener ? mq.addEventListener('change', onMq) : mq.addListener(onMq);
 

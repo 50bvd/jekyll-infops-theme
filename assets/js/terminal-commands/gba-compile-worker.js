@@ -9,6 +9,9 @@
  * and handed back to the page, which only instantiates it (allowed).
  */
 'use strict';
+// The policy that blocked the compilation, for the message shown in the terminal
+var policy = '';
+self.addEventListener('securitypolicyviolation', function(e) { policy = e.originalPolicy || policy; });
 self.onmessage = function(e) {
   var url;
   try { url = new URL(String(e.data), self.location.href); } catch (err) { url = null; }
@@ -21,5 +24,8 @@ self.onmessage = function(e) {
     .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
     .then(function(b) { return WebAssembly.compile(b); })
     .then(function(m) { self.postMessage({ module: m }); },
-          function(err) { self.postMessage({ error: String((err && err.message) || err) }); });
+          function(err) {
+            // the violation event comes just after the error
+            setTimeout(function() { self.postMessage({ error: String((err && err.message) || err), policy: policy }); }, 50);
+          });
 };
