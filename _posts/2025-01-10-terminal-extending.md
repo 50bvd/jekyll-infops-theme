@@ -3,7 +3,7 @@ layout: post
 title: "Terminal — Creating Commands, Games & Interactive Programs"
 description: "How to add your own commands, games, and interactive canvas programs to the jekyll-infops-theme terminal."
 date: 2025-01-10
-categories: [Documentation]
+categories: [documentation]
 tags: [terminal, javascript, games, customization]
 author: 50bvd
 toc: true
@@ -27,7 +27,10 @@ assets/js/
     ├── snake.js                ← Game (ctx.createGame)
     ├── tetris.js               ← Game (ctx.createGame)
     ├── 2048.js                 ← Game (ctx.createGame)
-    └── gba.js                  ← Game Boy Advance emulator (gpSP, WebAssembly)
+    ├── emu-loader.js           ← registers gba and doom, downloads them on demand
+    ├── emu-core.js             ← shared by both: WebAssembly loading, sound, saves
+    ├── gba.js                  ← Game Boy Advance emulator (gpSP, WebAssembly)
+    └── doom.js                 ← Doom (doomgeneric, WebAssembly)
 ```
 
 Every command file calls `window.Terminal.register()` and is loaded via a `<script>` tag in `_layouts/default.html`.

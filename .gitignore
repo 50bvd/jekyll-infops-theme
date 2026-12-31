@@ -49,5 +49,6 @@ _obsolete/
 # Local bundler lockfile (not tracked: CI and Docker resolve the Gemfile)
 /Gemfile.lock
 
-# GBA emulator build workspace (tools/gba-emulator/build.sh)
+# Emulator build workspaces (tools/gba-emulator/build.sh, tools/doom/build.sh)
 /tools/gba-emulator/.build/
+/tools/doom/.build/

@@ -2,6 +2,8 @@
 // _components.scss — reusable components
 // =============================================================================
 
+@use "mixins" as *;
+
 // --------------------------------------------------------------------------
 // Sidebar
 // --------------------------------------------------------------------------
@@ -24,7 +26,7 @@
 
 .sidebar-post {
   display: flex; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--border-subtle);
-  text-decoration: none; transition: all var(--transition-fast);
+  text-decoration: none; @include transition(var(--transition-fast));
   &:last-child { border-bottom: none; }
   &:hover { .sidebar-post-title { color: var(--accent-blue); } transform: translateX(3px); }
   .sidebar-post-title {
@@ -86,7 +88,7 @@
     .copy-btn {
       background: transparent; border: 1px solid rgba(88,166,255,.22); border-radius: 3px;
       padding: 0.22rem 0.65rem; color: rgba(88,166,255,.9); font-size: 0.72rem; cursor: pointer;
-      display: flex; align-items: center; gap: 0.3rem; transition: all var(--transition-fast);
+      display: flex; align-items: center; gap: 0.3rem; @include transition(var(--transition-fast));
       font-family: var(--font-mono); white-space: nowrap;
       i { font-size: 0.68rem; }
       &:hover  { border-color: rgba(88,166,255,.7); color: rgba(88,166,255,1); background: rgba(88,166,255,.07); }
@@ -104,18 +106,20 @@
     }
     // Animated sweep — blue phosphor
     &::after {
-      content: ''; position: absolute; left: 0; right: 0; height: 60px;
-      background: linear-gradient(to bottom, transparent, rgba(88,166,255,.04), transparent);
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent, rgba(88,166,255,.04), transparent) top / 100% 60px no-repeat;
       animation: codeCrtSweep 8s linear infinite; pointer-events: none; z-index: 3;
     }
   }
-  @keyframes codeCrtSweep { 0% { top: -60px } 100% { top: 110% } }
+  // transform, not top: runs on the compositor, no repaint of the block
+  @keyframes codeCrtSweep { from { transform: translateY(-60px); } to { transform: translateY(100%); } }
 
   pre {
     margin: 0; border-radius: 0; background: transparent !important;
     padding: 1rem 1.1rem !important; border: none !important;
     position: relative; z-index: 4; overflow-x: auto;
-    filter: drop-shadow(0 0 3px rgba(88,166,255,.12));
+    // same row height as .code-line-numbers, whatever the Prism theme says
+    &, code { font-size: .9rem !important; line-height: 1.44rem !important; }
   }
 
   .code-line-numbers {
@@ -123,14 +127,14 @@
     background: rgba(0,0,0,.25); border-right: 1px solid rgba(88,166,255,.08);
     display: flex; flex-direction: column; z-index: 5; pointer-events: none; user-select: none;
     span {
-      display: block; height: 1.6em; line-height: 1.6; padding: 0 0.6rem; text-align: right;
-      font-family: var(--font-mono); font-size: 0.75rem; color: rgba(88,166,255,.25);
+      display: block; height: 1.44rem; line-height: 1.44rem; padding: 0 0.6rem; text-align: right;
+      font-family: var(--font-mono); font-size: 0.75rem; color: rgba(88,166,255,.55);
     }
   }
   &.has-line-numbers pre { padding-left: 3.5rem !important; }
 
   // Prism tokens — blue CRT
-  .token.comment, .token.prolog, .token.doctype, .token.cdata { color: rgba(88,166,255,.35); }
+  .token.comment, .token.prolog, .token.doctype, .token.cdata { color: rgba(88,166,255,.62); }
   .token.punctuation                         { color: rgba(88,166,255,.65); }
   .token.property, .token.tag, .token.boolean,
   .token.number, .token.constant, .token.symbol, .token.deleted { color: #7ec8ff; }
@@ -174,7 +178,7 @@
     span { color: #4b5563 !important; }
   }
 
-  pre { filter: none !important; color: #1a2535 !important; }
+  pre { color: #1a2535 !important; }
 
   // GitHub Light tokens
   .token.comment, .token.prolog, .token.doctype, .token.cdata { color: #4f5866 !important; }
@@ -249,17 +253,18 @@
 
 .pagination { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding: 1.5rem 2rem; background: var(--bg-secondary); border-radius: var(--radius-lg); border: 1px solid var(--border-color); gap: 1rem; }
 .page-info { color: var(--text-secondary); font-weight: 500; font-size: 0.9rem; }
-.pagination-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem; color: var(--accent-blue); text-decoration: none; border: 1px solid var(--accent-blue); border-radius: var(--radius-md); font-weight: 500; font-size: 0.9rem; transition: all var(--transition-fast); &:hover { background: rgba(88,166,255,.1); transform: translateY(-2px); } &.disabled { color: var(--text-muted); border-color: var(--border-color); cursor: default; pointer-events: none; opacity: 0.5; } }
+.pagination-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem; color: var(--accent-blue); text-decoration: none; border: 1px solid var(--accent-blue); border-radius: var(--radius-md); font-weight: 500; font-size: 0.9rem; @include transition(var(--transition-fast)); &:hover { background: rgba(88,166,255,.1); transform: translateY(-2px); } &.disabled { color: var(--text-muted); border-color: var(--border-color); cursor: default; pointer-events: none; opacity: 0.5; } }
 .nav-prev.disabled, .nav-next.disabled { display: none; }
 .nav-link.active { background: rgba(88,166,255,.12); color: var(--accent-blue); }
 
 .floating-toc {
   position: fixed; right: 1.5rem; top: 50%; transform: translateY(-50%); z-index: 500;
-  .toc-toggle { width: 42px; height: 42px; border-radius: 50%; background: var(--bg-secondary); border: 1px solid var(--border-color); color: var(--accent-blue); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; box-shadow: var(--shadow-md); transition: all var(--transition-fast); &:hover { border-color: var(--accent-blue); transform: scale(1.05); } }
+  .toc-toggle { width: 42px; height: 42px; border-radius: 50%; background: var(--bg-secondary); border: 1px solid var(--border-color); color: var(--accent-blue); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; box-shadow: var(--shadow-md); @include transition(var(--transition-fast)); &:hover { border-color: var(--accent-blue); transform: scale(1.05); } }
   .floating-toc-content { display: none; position: absolute; right: calc(100% + 0.75rem); top: 50%; transform: translateY(-50%); background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.25rem; min-width: 220px; max-width: 280px; max-height: 60vh; overflow-y: auto; box-shadow: var(--shadow-lg); h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 0.75rem; } ul { list-style: none; padding: 0; margin: 0; } li { padding: 0.2rem 0; } a { font-size: 0.85rem; color: var(--text-secondary); text-decoration: none; display: block; transition: color var(--transition-fast), padding-left var(--transition-fast); &:hover { color: var(--accent-blue); padding-left: 4px; } &.active { color: var(--accent-blue); font-weight: 600; } } ul ul { padding-left: 1rem; } }
   &.open .floating-toc-content { display: block; }
 }
-@media (max-width: 1400px) { .floating-toc { display: none; } }
+// needs a margin beside the 860px article
+@media (max-width: 1040px) { .floating-toc { display: none; } }
 
 // --------------------------------------------------------------------------
 // Terminal "screenshot" (_includes/terminal.html)

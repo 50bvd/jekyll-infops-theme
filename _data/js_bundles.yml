@@ -18,8 +18,8 @@ site:
   - assets/js/modules/lightbox.js
   - assets/js/modules/active-nav.js
   - assets/js/modules/hero-terminal.js    # terminal engine: window.Terminal.register() on every page
-# Terminal commands, only on pages with a terminal. The GBA emulator is not
-# here: gba-loader.js fetches it once the page has loaded (or on first use).
+# Terminal commands, only on pages with a terminal. The emulators (GBA,
+# Doom) are not here: emu-loader.js fetches them after the page (or on first use).
 terminal:
   - assets/js/terminal-commands/help.js
   - assets/js/terminal-commands/system.js
@@ -30,4 +30,4 @@ terminal:
   - assets/js/terminal-commands/snake.js
   - assets/js/terminal-commands/tetris.js
   - assets/js/terminal-commands/2048.js
-  - assets/js/terminal-commands/gba-loader.js
+  - assets/js/terminal-commands/emu-loader.js
