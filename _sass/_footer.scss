@@ -2,6 +2,8 @@
 // _footer.scss — Site footer
 // =============================================================================
 
+@use "mixins" as *;
+
 .site-footer {
   background: var(--bg-secondary);
   border-top: 1px solid var(--border-color);
@@ -26,7 +28,7 @@
 .footer-social a {
   width: 36px; height: 36px; background: var(--bg-tertiary); border: 1px solid var(--border-color);
   border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;
-  color: var(--text-secondary); font-size: 0.9rem; text-decoration: none; transition: all var(--transition-fast);
+  color: var(--text-secondary); font-size: 0.9rem; text-decoration: none; @include transition(var(--transition-fast));
   &:hover { background: rgba(88,166,255,.1); border-color: var(--social-color, var(--accent-blue)); color: var(--social-color, var(--accent-blue)); transform: translateY(-2px); }
 }
 .footer-heading { margin-top: 0; line-height: 1.4; font-family: var(--font-sans); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 1rem; }
@@ -39,7 +41,7 @@
   display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem;
   background: rgba(227,179,65,.1); border: 1px solid rgba(227,179,65,.3); color: var(--accent-yellow);
   border-radius: var(--radius-md); font-size: 0.85rem; font-weight: 600; text-decoration: none;
-  transition: all var(--transition-fast); margin-bottom: 1rem;
+  @include transition(var(--transition-fast)); margin-bottom: 1rem;
   &:hover { background: rgba(227,179,65,.2); transform: translateY(-2px); }
 }
 .footer-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; }

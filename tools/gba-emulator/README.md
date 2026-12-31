@@ -19,7 +19,8 @@ compiled to WebAssembly with Emscripten.
 | `web_frontend.c` | minimal libretro frontend: video / audio / input bridge and the small C API used by JavaScript |
 | `split_interpreter.py` | rewrites gpSP's CPU interpreter into small functions for the JavaScript build (see below) |
 | `build.sh` | fetches gpSP at a pinned commit, applies a small RTC fix and builds `assets/vendor/gpsp/gpsp.{js,wasm}` plus `gpsp-js.js` (last-resort fallback without WebAssembly) |
-| `../../assets/js/terminal-commands/gba.js` | the terminal command: file picker / drag & drop, game loop on `ctx.createGame`, audio, saves, touch pad |
+| `../../assets/js/terminal-commands/gba.js` | the terminal command: file picker / drag & drop, game loop on `ctx.createGame`, saves, key bindings |
+| `../../assets/js/terminal-commands/emu-core.js` | shared with Doom: WebAssembly loading and its fallbacks, sound, storage, touch pad |
 
 ## Without WebAssembly (antivirus)
 

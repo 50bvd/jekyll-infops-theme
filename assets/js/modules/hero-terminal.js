@@ -580,6 +580,11 @@
   // spec = { name, width, height, keys: [...keys the game uses],
   //          init(g), update(g, dt), render(c, g), onKey(g, key, down, e),
   //          onPointer(g, x, y), exit(g),
+  //          onBlur(g) → the window lost the focus: every key is released,
+  //          onHidden(g, hidden) → the tab was hidden / shown (default: pause),
+  //          rawKeys: true → every key goes to onKey, Esc / P / R included
+  //            (Ctrl+C and the quit button still quit),
+  //          touchTop: true → picture at the top on touch screens (on-screen pad below),
   //          integerScale: bool | fn → whole-number scaling only,
   //          pauseOverlay: false → no "PAUSED" overlay (the game draws its own UI) }
   // g    = { W, H, t, score, best, over, paused, data, color(a), light(),
@@ -663,6 +668,7 @@
       var intScale = typeof spec.integerScale === 'function' ? spec.integerScale() : spec.integerScale;
       if (intScale && scale >= 1) scale = Math.floor(scale);
       ox = (cssW - g.W * scale) / 2; oy = (cssH - g.H * scale) / 2;
+      if (spec.touchTop && isTouch) oy = Math.min(oy, 56);      // below the quit button, room for the thumbs
       canvas.style.display = 'block';
       canvas.style.width  = cssW + 'px';
       canvas.style.height = cssH + 'px';
@@ -712,7 +718,8 @@
     (spec.keys || []).concat(['Escape', 'p', 'P', 'r', 'R', 'Enter']).forEach(function(k) { handled[k] = true; });
 
     function onKeyDown(e) {
-      if (e.key === 'Escape' || (e.ctrlKey && (e.key === 'c' || e.key === 'C'))) { e.preventDefault(); stopGame(); return; }
+      if ((e.key === 'Escape' && !spec.rawKeys) || (e.ctrlKey && (e.key === 'c' || e.key === 'C'))) { e.preventDefault(); stopGame(); return; }
+      if (spec.rawKeys) { keys[e.key] = true; spec.onKey(g, e.key, true, e); return; }
       if (e.key === 'p' || e.key === 'P') { if (!g.over) g.paused = !g.paused; e.preventDefault(); return; }
       if (g.over && (e.key === 'r' || e.key === 'R' || e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); g.restart(); return; }
       if (handled[e.key]) e.preventDefault();
@@ -729,13 +736,22 @@
       spec.onPointer(g, (e.clientX - r.left - ox) / scale, (e.clientY - r.top - oy) / scale);
     }
     function onResize() { layout(); }
-    function onVisibility() { if (document.hidden && !g.over) g.paused = true; }
+    // Alt+Tab while a key is down: its keyup never comes
+    function onBlur() {
+      Object.keys(keys).forEach(function(k) { keys[k] = false; });
+      if (spec.onBlur) spec.onBlur(g);
+    }
+    function onVisibility() {
+      if (spec.onHidden) spec.onHidden(g, document.hidden);
+      else if (document.hidden && !g.over) g.paused = true;
+    }
 
     document.addEventListener('keydown', onKeyDown);
     document.addEventListener('keyup', onKeyUp);
     document.addEventListener('mousemove', onMouse);
     window.addEventListener('resize', onResize, { passive: true });
     document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('blur', onBlur);
 
     _engine = {
       layout: layout,
@@ -747,6 +763,7 @@
         document.removeEventListener('mousemove', onMouse);
         window.removeEventListener('resize', onResize);
         document.removeEventListener('visibilitychange', onVisibility);
+        window.removeEventListener('blur', onBlur);
         if (spec.exit) try { spec.exit(g); } catch (e) {}
         g.cache = {};
       }
@@ -763,7 +780,7 @@
       }
     }
     spec.init(g);
-    printLine((spec.title || spec.name.toUpperCase()) + ' — ' + (spec.controls || '') + ' · P pause · Esc quit' + (g.best ? ' · best ' + g.best : ''), 'term-out-bold');
+    printLine((spec.title || spec.name.toUpperCase()) + ' — ' + (spec.controls || '') + (spec.rawKeys ? '' : ' · P pause · Esc quit') + (g.best ? ' · best ' + g.best : ''), 'term-out-bold');
     last = performance.now();
     win.classList.add('is-playing');
     raf = requestAnimationFrame(frame);
