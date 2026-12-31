@@ -300,6 +300,8 @@
       if (_isFs)     { e.preventDefault(); isPhone() ? closeTerminal() : exitFullscreen(); return; }
     }
     if (e.key === 'Tab') {
+      // Nothing to complete, or going back: let the focus leave the terminal
+      if (e.shiftKey || !input.value.trim()) return;
       e.preventDefault(); autocomplete(); return;
     }
     if (e.key === 'ArrowUp') {
