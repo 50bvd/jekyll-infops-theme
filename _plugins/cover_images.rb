@@ -9,7 +9,10 @@
 #     the site name and the date, in a dark and a light variant (SVG,
 #     1200×630). When `rsvg-convert` is available (it is in the Docker image),
 #     a PNG copy is also produced and used for Open Graph / Twitter cards,
-#     since social networks don't accept SVG.
+#     since social networks don't accept SVG. Custom SVG covers get one too.
+#
+# Pages without a cover share theme_config.seo.image; when that file does not
+# exist, an image is generated from the site title and tagline.
 #
 # Two styles, theme_config.covers.style:
 #   · title   (default) the full title, the tags and the date;
@@ -84,7 +87,7 @@ module InfopsCovers
     c     = PALETTES[theme]
     title = post.data["title"].to_s
     tags  = Array(post.data["tags"]).first(5).map { |t| "##{t}" }
-    date  = post.date.strftime("%b %d, %Y")
+    date  = post.date ? post.date.strftime("%b %d, %Y") : ""
     host  = site.config["url"].to_s.sub(%r{\Ahttps?://}, "").sub(%r{/\z}, "")
     host  = site.config["title"].to_s if host.empty?
     brand = site.config["title"].to_s
@@ -202,14 +205,23 @@ module InfopsCovers
     @rsvg = system("command -v rsvg-convert >/dev/null 2>&1")
   end
 
+  # What svg / keyword_svg need from a post, for the image of the site itself
+  Card = Struct.new(:data, :date)
+
+  def draw(site, cfg, post, theme)
+    cfg["style"] == "keyword" ? keyword_svg(site, post, theme) : svg(site, post, theme)
+  end
+
   class Generator < Jekyll::Generator
     priority :low
 
     def generate(site)
       cfg = site.config.dig("theme_config", "covers") || {}
+      png = cfg["enabled"] != false && cfg["png"] != false && InfopsCovers.rsvg?
+      site.config["infops_generated_covers"] = [] # [SVG, PNG] paths in the built site
+      default_image(site, cfg, png)
       return if cfg["enabled"] == false
 
-      site.config["infops_generated_covers"] = []
       site.posts.docs.each do |post|
         custom = post.data["image"]
         custom = custom["path"] if custom.is_a?(Hash)
@@ -217,44 +229,66 @@ module InfopsCovers
           post.data["cover"] = custom
           light = post.data["image_light"]
           post.data["cover_light"] = light if InfopsCovers.source_file?(site, light)
+          if png && File.extname(custom.to_s).casecmp?(".svg")
+            shared = "/#{OUT_DIR}/#{post.basename_without_ext}.png"
+            site.config["infops_generated_covers"] << [custom, shared]
+            post.data["image"] = post.data["image"].is_a?(Hash) ? post.data["image"].merge("path" => shared) : shared
+          end
           next
         end
 
         name = post.basename_without_ext
         %w[dark light].each do |theme|
-          page = Jekyll::PageWithoutAFile.new(site, site.source, OUT_DIR, "#{name}-#{theme}.svg")
-          page.content = cfg["style"] == "keyword" ? InfopsCovers.keyword_svg(site, post, theme) : InfopsCovers.svg(site, post, theme)
-          page.data["layout"] = nil
-          page.data["sitemap"] = false
-          site.pages << page
+          add_svg(site, "#{name}-#{theme}.svg", InfopsCovers.draw(site, cfg, post, theme))
         end
         post.data["cover"]           = "/#{OUT_DIR}/#{name}-dark.svg"
         post.data["cover_light"]     = "/#{OUT_DIR}/#{name}-light.svg"
         post.data["cover_generated"] = true
 
         # Open Graph needs a raster image: PNG rendered after the site is written
-        if cfg["png"] != false && InfopsCovers.rsvg?
+        if png
           post.data["image"] = "/#{OUT_DIR}/#{name}.png"
-          site.config["infops_generated_covers"] << name
+          site.config["infops_generated_covers"] << [post.data["cover"], post.data["image"]]
         else
           post.data.delete("image") # the configured file is missing: don't advertise it
         end
       end
     end
+
+    private
+
+    def add_svg(site, name, content)
+      page = Jekyll::PageWithoutAFile.new(site, site.source, OUT_DIR, name)
+      page.content = content
+      page.data["layout"] = nil
+      page.data["sitemap"] = false
+      site.pages << page
+    end
+
+    # Image shared by the pages without a cover (home, archives, about…)
+    def default_image(site, cfg, png)
+      seo = (site.config["theme_config"] ||= {})["seo"] ||= {}
+      return if seo["image"].to_s =~ %r{\A[a-z]+://}i || InfopsCovers.source_file?(site, seo["image"])
+      return seo["image"] = "" unless png # nothing to show: don't advertise a missing file
+
+      words = site.config["tagline"].to_s.split(/\s*[·|,]\s*/).reject(&:empty?)
+      card  = Card.new({ "title" => site.config["title"].to_s, "tags" => words, "cover_title" => site.config["title"].to_s,
+                         "cover_subtitle" => words.first(3).join(" · "), "cover_color" => COLORS.first }, nil)
+      add_svg(site, "site.svg", InfopsCovers.draw(site, cfg, card, "dark"))
+      seo["image"] = "/#{OUT_DIR}/site.png"
+      site.config["infops_generated_covers"] << ["/#{OUT_DIR}/site.svg", seo["image"]]
+    end
   end
 end
 
 Jekyll::Hooks.register :site, :post_write do |site|
-  names = site.config["infops_generated_covers"] || []
-  next if names.empty?
-
-  dir = File.join(site.dest, InfopsCovers::OUT_DIR)
-  names.each do |name|
-    svg = File.join(dir, "#{name}-dark.svg")
-    png = File.join(dir, "#{name}.png")
+  (site.config["infops_generated_covers"] || []).each do |from, to|
+    svg = File.join(site.dest, from)
+    png = File.join(site.dest, to)
     next unless File.file?(svg)
 
+    FileUtils.mkdir_p(File.dirname(png))
     _out, err, status = Open3.capture3("rsvg-convert", "-w", InfopsCovers::W.to_s, "-h", InfopsCovers::H.to_s, "-o", png, svg)
-    Jekyll.logger.warn("cover_images:", "PNG failed for #{name}: #{err.strip}") unless status.success?
+    Jekyll.logger.warn("cover_images:", "PNG failed for #{from}: #{err.strip}") unless status.success?
   end
 end
