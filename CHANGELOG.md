@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Link previews**: SVG covers get a PNG copy for social networks, and pages without a cover share an image generated from the site title and tagline (the default one pointed to a missing file).
 - **Keyboard: Tab leaves the terminal** when the command line is empty (Shift+Tab always does); with text, it still completes the command.
 - **Second style of generated covers**: `theme_config.covers.style: keyword` draws one big word, a subtitle and a colour per subject instead of the full title. Per post: `cover_title`, `cover_subtitle`, `cover_color`.
 - **Disqus readable in the dark theme**: with a system in dark mode, browsers painted a white background behind its light text.
