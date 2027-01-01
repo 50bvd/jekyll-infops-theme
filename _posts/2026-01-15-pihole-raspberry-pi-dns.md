@@ -71,8 +71,8 @@ sudo nano /etc/dhcpcd.conf
 
 # Add at the end:
 interface eth0
-static ip_address=192.168.1.100/24
-static routers=192.168.1.1
+static ip_address=10.0.0.100/24
+static routers=10.0.0.1
 static domain_name_servers=127.0.0.1
 ```
 
@@ -99,7 +99,7 @@ At the end, write down the generated admin password.
 
 ### Opening the web interface
 
-Open `http://192.168.1.100/admin` in your browser.
+Open `http://10.0.0.100/admin` in your browser.
 
 {% include screenshot.html src="/assets/images/posts/pihole/03-dashboard.png" alt="Pi-hole dashboard" caption="The Pi-hole dashboard: total queries, blocked queries and blocklist size" %}
 
@@ -129,7 +129,7 @@ Then: **Tools → Update Gravity** to download the lists.
 This is the key step: every device on the network must use Pi-hole as its DNS server.
 
 **In your router's interface:**
-- DHCP settings → primary DNS: `192.168.1.100` (the Pi's IP)
+- DHCP settings → primary DNS: `10.0.0.100` (the Pi's IP)
 - Secondary DNS: leave empty or set `1.1.1.1` (fallback if Pi-hole goes down)
 
 {% include screenshot.html src="/assets/images/posts/pihole/05-router-dns.png" alt="Router DHCP settings with Pi-hole as DNS" caption="Router DHCP settings: the Pi-hole IP as primary DNS" %}
@@ -199,7 +199,7 @@ dig google.com | grep SERVER
 
 {% capture term1 %}
 $ nslookup google.com
-Server:  192.168.1.100
+Server:  10.0.0.100
 {% endcapture %}
 {% include terminal.html content=term1 title="PowerShell — nslookup" prompt="PS C:\\>" caption="The **Server** line must show the Pi-hole IP" %}
 

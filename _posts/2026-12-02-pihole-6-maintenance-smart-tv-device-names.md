@@ -42,9 +42,9 @@ This question always comes up. YouTube serves its ads **from the same domains as
 Pi-hole's query log showed IP addresses only, because the devices get their address from the ISP router, which is the one that knows their names. Pi-hole 6 can ask the router for reverse lookups of the local range (*conditional forwarding*). In Pi-hole 6 it is a single setting, `dns.revServers`:
 
 {% capture term1 %}
-$ docker exec pihole pihole-FTL --config dns.revServers '["true,192.168.1.0/24,192.168.1.254,home"]'
+$ docker exec pihole pihole-FTL --config dns.revServers '["true,10.0.0.0/24,10.0.0.254,home"]'
 $ docker exec pihole pihole-FTL --config dns.revServers
-[ true,192.168.1.0/24,192.168.1.254,home ]
+[ true,10.0.0.0/24,10.0.0.254,home ]
 {% endcapture %}
 {% include terminal.html content=term1 title="pi@rpi" prompt="pi@rpi:~" %}
 

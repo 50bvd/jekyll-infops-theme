@@ -144,8 +144,8 @@ iface enp0s3 inet manual
 
 auto vmbr0
 iface vmbr0 inet static
-    address 192.168.1.10/24
-    gateway 192.168.1.1
+    address 10.0.0.10/24
+    gateway 10.0.0.1
     bridge-ports enp0s3
     bridge-stp off
     bridge-fd 0

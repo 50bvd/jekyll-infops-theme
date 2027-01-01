@@ -47,6 +47,19 @@ Once the new site is confirmed, `/root/50bvd-site` can be archived and removed.
 
 ---
 
+## Settings that stay on the server
+
+`/opt/50bvd/.env` is read by Docker Compose and never committed:
+
+```bash
+PROXY_IP=10.0.0.1   # address of the reverse proxy, as the containers see it
+```
+
+Apache trusts the `X-Forwarded-For` header of this address only, and logs the real
+address of the visitors. Without it the site works, but the logs show the proxy.
+
+---
+
 ## 2. Everyday use
 
 ```bash

@@ -79,6 +79,9 @@ RUN touch /checks.txt && INFOPS_CHECKS_REPORT=/checks.txt JEKYLL_ENV=production 
 # ─── Apache httpd image shared by prod-httpd and preprod ─────────────────────
 FROM httpd:2.4-alpine AS httpd-base
 
+# Reverse proxy whose X-Forwarded-For is trusted; the real one is set by docker-compose
+ENV INFOPS_PROXY_IP=127.0.0.1
+
 COPY apache/security-headers.conf apache/site-common.conf apache/container-httpd.conf /usr/local/apache2/conf/infops/
 RUN echo "Include conf/infops/container-httpd.conf" >> /usr/local/apache2/conf/httpd.conf \
  && rm -rf /usr/local/apache2/htdocs/*

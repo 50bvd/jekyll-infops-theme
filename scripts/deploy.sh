@@ -24,6 +24,9 @@ log() { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
 die() { printf '\033[1;31mERROR:\033[0m %s\n' "$*" >&2; exit 1; }
 
 command -v docker >/dev/null || die "docker is not installed"
+if [ -z "${PROXY_IP:-}" ] && ! grep -qs '^PROXY_IP=.' .env; then
+  log "PROXY_IP is not set in .env: the logs will show the reverse proxy instead of the visitors (DEPLOY.md)"
+fi
 
 update_sources() {
   if [ -d .git ]; then

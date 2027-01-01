@@ -96,7 +96,7 @@ backend main_website
     http-request set-header X-Forwarded-Port %[dst_port]
     http-request add-header X-Forwarded-Proto https if { ssl_fc }
     timeout tunnel 1h
-    server webserver 192.168.1.12:4000 check
+    server webserver 10.0.0.12:4000 check
 ```
 
 ## Starting and checking

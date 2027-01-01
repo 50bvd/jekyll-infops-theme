@@ -32,6 +32,7 @@ x-hardening: &hardening
   mem_limit: 512m
   environment:
     - TZ=Europe/Paris
+    - INFOPS_PROXY_IP=${PROXY_IP:-127.0.0.1}   # address of the reverse proxy, set in .env
 
 services:
   prod:
