@@ -279,6 +279,8 @@ exclude:
   - apache/
   - scripts/
   - tools/
+  - test/
+  - Rakefile
   - DEPLOY.md
   - SCREENSHOTS.md
   - _posts/README.md

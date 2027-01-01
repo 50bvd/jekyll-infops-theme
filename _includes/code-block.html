@@ -1,11 +1,11 @@
 {% comment %}
   _includes/code-block.html
   Usage : {% include code-block.html lang="bash" code="your command here" %}
-  For Markdown blocks, assets/js/modules/code-blocks.js adds the header — this include is only
+  For Markdown blocks, use ```lang — this include is only
   needed for manually inserted code blocks in HTML pages/layouts.
 {% endcomment %}
 {% if include.code %}
-{% comment %} Header + copy button are added by assets/js/modules/code-blocks.js {% endcomment %}
+{% comment %} Coloured and framed by _plugins/code_blocks.rb {% endcomment %}
 <div class="code-block-src">
   <pre><code class="language-{{ include.lang | default: 'plaintext' | escape }}">{{ include.code | xml_escape }}</code></pre>
 </div>

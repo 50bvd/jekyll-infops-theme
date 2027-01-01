@@ -24,6 +24,12 @@ gem "logger"
 # Dev server (Ruby ≥ 3.0 no longer bundles webrick)
 gem "webrick", "~> 1.9"
 
+# Tests of the plugins (bundle exec rake)
+group :test do
+  gem "minitest", "~> 5.25"
+  gem "rake"
+end
+
 # Windows / JRuby timezone data
 platforms :mingw, :x64_mingw, :mswin, :jruby do
   gem "tzinfo",      ">= 1", "< 3"
