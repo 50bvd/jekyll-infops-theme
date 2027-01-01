@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Related posts about the same subject**: ranked by shared tags and categories instead of the latest posts (`related_posts_count`, 3 by default).
+- **Checks at the end of each build**: broken internal links and images, missing `#sections`, posts without a description, tags or alternative texts (`theme_config.checks`, with a `strict` mode that fails the build).
+- Footer: the RSS icon works on a site published under a `baseurl`.
 - **Link previews**: SVG covers get a PNG copy for social networks, and pages without a cover share an image generated from the site title and tagline (the default one pointed to a missing file).
 - **Keyboard: Tab leaves the terminal** when the command line is empty (Shift+Tab always does); with text, it still completes the command.
 - **Second style of generated covers**: `theme_config.covers.style: keyword` draws one big word, a subtitle and a colour per subject instead of the full title. Per post: `cover_title`, `cover_subtitle`, `cover_color`.
