@@ -18,7 +18,7 @@
 - **Interactive terminal** — CRT-style hero terminal with 4 canvas games (Pong, Pac-Man, Snake, Tetris), `color` theming, fullscreen mode, and neofetch boot screen
 - **Canvas background** — animated particles connected by lines, cursor-reactive
 - **Dark / Light mode** — persisted via `localStorage`, zero flash on load, all terminal colors follow the theme
-- **Syntax highlighting** — Prism.js with per-block Copy button, CRT-style dark theme
+- **Syntax highlighting** — coloured by Rouge at build time, with a Copy button, CRT-style dark theme
 - **Auto-generated TOC** — from Markdown headings, scroll-aware active link
 - **Reading progress bar** — gradient bar while reading a post
 - **Client-side search** — JSON index, no external service required
@@ -132,9 +132,6 @@ colors:
 fonts:
   sans: "Plus Jakarta Sans"   # any Google Fonts name
   mono: "Fira Code"
-
-code:
-  theme: "prism-okaidia"      # Prism.js syntax theme
 ```
 
 **Terminal color** — type in the terminal at runtime:

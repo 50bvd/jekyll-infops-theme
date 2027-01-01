@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **Lighter pages**: code blocks (colours, header, line numbers) and the table of contents are now made in Ruby when the site is built, no longer in the browser. Prism is gone: about 5 requests and 30 KB of JavaScript less per article, and both work without JavaScript.
+- **Breaking**: `code.theme` in `_data/theme.yml` no longer exists (the theme's own colours already replaced those of the Prism themes). The colours are in `_sass/_components.scss`.
+- `haproxy` code blocks are coloured, and `bash` ones know the usual administration commands.
+- `theme_config.code_copy_button: false` really removes the copy button.
+- **Tests of the plugins**: `bundle exec rake`, also run on each pull request.
+- **Related posts about the same subject**: ranked by shared tags and categories instead of the latest posts (`related_posts_count`, 3 by default).
+- **Checks at the end of each build**: broken internal links and images, missing `#sections`, posts without a description, tags or alternative texts (`theme_config.checks`, with a `strict` mode that fails the build).
+- Footer: the RSS icon works on a site published under a `baseurl`.
 - **Link previews**: SVG covers get a PNG copy for social networks, and pages without a cover share an image generated from the site title and tagline (the default one pointed to a missing file).
 - **Keyboard: Tab leaves the terminal** when the command line is empty (Shift+Tab always does); with text, it still completes the command.
 - **Second style of generated covers**: `theme_config.covers.style: keyword` draws one big word, a subtitle and a colour per subject instead of the full title. Per post: `cover_title`, `cover_subtitle`, `cover_color`.

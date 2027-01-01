@@ -26,7 +26,7 @@ make it a clear, imperative sentence (`Fix search suggestions on mobile`).
 ```bash
 bundle install
 bundle exec jekyll serve          # http://localhost:4000/jekyll-infops-theme/
-bundle exec jekyll build          # what CI runs
+bundle exec rake                  # tests of the plugins, then a build that fails on broken links
 ```
 
 No Ruby? `docker compose up` serves the site with live reload (see

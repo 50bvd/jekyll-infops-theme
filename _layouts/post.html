@@ -61,13 +61,13 @@ layout: default
 
     {% if cfg.covers.show_on_posts != false %}{% include cover.html post=page class="post-cover" loading="eager" %}{% endif %}
 
-    {% if page.toc and cfg.show_toc != false %}
+    {% if page.toc_html %}
     <div class="toc-wrapper">
       <details class="toc-details" open>
         <summary>
           <i class="fas fa-list" aria-hidden="true"></i> Table of Contents
         </summary>
-        <div class="toc-content" id="toc-content"></div>
+        <div class="toc-content">{{ page.toc_html }}</div>
       </details>
     </div>
     {% endif %}
@@ -139,11 +139,13 @@ layout: default
     {% endif %}
 
     <!-- Related Posts -->
-    {% if cfg.show_related_posts != false and site.related_posts.size > 0 %}
+    {% assign related = page.related | default: site.related_posts %}
+    {% assign related_count = cfg.related_posts_count | default: 3 %}
+    {% if cfg.show_related_posts != false and related.size > 0 %}
     <section class="related-posts reveal">
       <h3><i class="fas fa-bookmark" aria-hidden="true"></i> Related Posts</h3>
       <div class="related-grid">
-        {% for post in site.related_posts limit:3 %}
+        {% for post in related limit: related_count %}
           <article class="related-card">
             <div class="related-meta">
               <time class="related-date" datetime="{{ post.date | date_to_xmlschema }}">
@@ -172,14 +174,14 @@ layout: default
 </div>
 
 <!-- Floating TOC -->
-{% if page.toc and cfg.show_toc != false %}
+{% if page.toc_html %}
 <aside class="floating-toc" aria-label="Floating table of contents">
   <button class="toc-toggle" aria-label="Toggle table of contents" aria-expanded="false" aria-controls="floating-toc-panel" type="button">
     <i class="fas fa-list" aria-hidden="true"></i>
   </button>
   <div class="floating-toc-content" id="floating-toc-panel">
     <h4><i class="fas fa-list" aria-hidden="true"></i> Navigation</h4>
-    <div id="floating-toc-list"></div>
+    {{ page.toc_html }}
   </div>
 </aside>
 {% endif %}

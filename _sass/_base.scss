@@ -108,14 +108,15 @@ code {
   font-size: 0.875em;
   padding: 0.15em 0.45em;
   border-radius: var(--radius-sm);
-  white-space: nowrap;
+  overflow-wrap: anywhere;   // a long path or command wraps on phones
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
   background: rgba(88,166,255,.1);
   color: rgba(88,166,255,.95);
   border: 1px solid rgba(88,166,255,.2);
   text-shadow: 0 0 6px rgba(88,166,255,.18);
 }
 
-// Light — high specificity to beat Prism and other resets
+// Light — high specificity to beat other resets
 // (inline code only: code inside a <pre> block keeps the block's colours)
 [data-theme="light"] :not(pre) > code {
   background: rgba(30,79,196,.08) !important;
