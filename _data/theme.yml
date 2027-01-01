@@ -86,11 +86,7 @@ colors:
 # CODE BLOCKS
 # ---------------------------------------------------------------------------
 code:
-  # Prism.js syntax colours (self-hosted in assets/vendor/prism/themes/):
-  #   prism-tomorrow (default) | prism-okaidia | prism-solarizedlight
-  #   prism-twilight | prism-coy | prism-dark | prism-funky | prism
-  theme: "prism-tomorrow"
-
+  # The syntax colours are in _sass/_components.scss ("Syntax colours")
   header_bg:  ""   # code block header background (dark theme)
   lang_color: ""   # language label colour (dark theme)
 

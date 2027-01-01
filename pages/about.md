@@ -27,7 +27,7 @@ description: "About this blog and the jekyll-infops-theme."
   <li><strong>Dark / Light mode</strong> — persisted via <code>localStorage</code>, no flash on reload</li>
   <li><strong>Canvas background</strong> — particles that react to cursor movement</li>
   <li><strong>Client-side search</strong> — instant full-text, no external service</li>
-  <li><strong>Syntax highlighting</strong> — Prism.js with a copy button on every block</li>
+  <li><strong>Syntax highlighting</strong> — done at build time, with a copy button on every block</li>
   <li><strong>Table of Contents</strong> — auto-generated from headings, scroll-aware</li>
   <li><strong>Reading progress</strong> — progress bar while reading articles</li>
   <li><strong>Callout blocks</strong> — <code>note</code>, <code>tip</code>, <code>info</code>, <code>warning</code>, <code>danger</code>, <code>success</code></li>
@@ -44,7 +44,7 @@ description: "About this blog and the jekyll-infops-theme."
     <tr><td>Generator</td><td>Jekyll 4.4</td></tr>
     <tr><td>CSS</td><td>Modular SCSS</td></tr>
     <tr><td>Icons</td><td>Font Awesome 6.7 (self-hosted)</td></tr>
-    <tr><td>Syntax</td><td>Prism.js 1.30 (self-hosted)</td></tr>
+    <tr><td>Syntax</td><td>Rouge, when the site is built</td></tr>
     <tr><td>Feed</td><td>jekyll-feed</td></tr>
     <tr><td>SEO</td><td>jekyll-seo-tag</td></tr>
   </tbody>

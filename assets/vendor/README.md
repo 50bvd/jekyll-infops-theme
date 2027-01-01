@@ -6,7 +6,6 @@ under a strict CSP, offline, and without sending visitors' IPs to third parties.
 | Library | Version | Source | License |
 |---|---|---|---|
 | Font Awesome Free | 6.7.2 | npm `@fortawesome/fontawesome-free` (`css/all.min.css`, `webfonts/`) | see `fontawesome/LICENSE.txt` |
-| Prism | 1.30.0 | npm `prismjs` (core, autoloader plugin, `components/*.min.js`, themes) | MIT, `prism/LICENSE` |
 | Inter (variable) | 5.3.0 | npm `@fontsource-variable/inter` (`latin` + `latin-ext`, `wght-normal`) | SIL OFL 1.1, `fonts/LICENSE-inter.txt` |
 | JetBrains Mono (variable) | 5.3.0 | npm `@fontsource-variable/jetbrains-mono` (same subsets) | SIL OFL 1.1, `fonts/LICENSE-jetbrains-mono.txt` |
 | JetBrains Mono, symbols | 2.304 | GitHub `JetBrains/JetBrainsMono` (`fonts/variable/`), subset with `pyftsubset` to the ranges listed in `_sass/_fonts.scss` | SIL OFL 1.1, same file |

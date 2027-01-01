@@ -116,9 +116,9 @@
 
   pre {
     margin: 0; border-radius: 0; background: transparent !important;
-    padding: 1rem 1.1rem !important; border: none !important;
+    padding: 1rem 1.1rem !important; border: none !important; color: #c9d4e0;
     position: relative; z-index: 4; overflow-x: auto;
-    // same row height as .code-line-numbers, whatever the Prism theme says
+    // same row height as .code-line-numbers
     &, code { font-size: .9rem !important; line-height: 1.44rem !important; }
   }
 
@@ -133,17 +133,16 @@
   }
   &.has-line-numbers pre { padding-left: 3.5rem !important; }
 
-  // Prism tokens — blue CRT
-  .token.comment, .token.prolog, .token.doctype, .token.cdata { color: rgba(88,166,255,.62); }
-  .token.punctuation                         { color: rgba(88,166,255,.65); }
-  .token.property, .token.tag, .token.boolean,
-  .token.number, .token.constant, .token.symbol, .token.deleted { color: #7ec8ff; }
-  .token.selector, .token.attr-name, .token.string, .token.char,
-  .token.builtin, .token.inserted            { color: #a8d4ff; }
-  .token.operator, .token.entity, .token.url { color: rgba(88,166,255,.85); }
-  .token.atrule, .token.attr-value, .token.keyword { color: #79b8ff; font-weight: 600; }
-  .token.function, .token.class-name         { color: #b8d0ff; }
-  .token.regex, .token.important, .token.variable { color: #c8e0ff; }
+  // Syntax colours — blue CRT (classes of Rouge)
+  .c, .ch, .cd, .cm, .cp, .cpf, .c1, .cs         { color: rgba(88,166,255,.62); }
+  .p, .pi                                        { color: rgba(88,166,255,.65); }
+  .m, .mb, .mf, .mh, .mi, .mo, .mx, .il, .no, .kc, .nt, .nl, .ld, .gd { color: #7ec8ff; }
+  .s, .s1, .s2, .sa, .sb, .sc, .dl, .sd, .sh, .sx, .ss, .na, .nb, .gi { color: #a8d4ff; }
+  .o, .ow, .ni, .l, .se                             { color: rgba(88,166,255,.85); }
+  .k, .kd, .kn, .kp, .kr, .kt, .kv, .gh, .gu { color: #79b8ff; font-weight: 600; }
+  &.language-yaml .na, &.language-yml .na, &.language-ini .py, &.language-toml .na { color: #79b8ff; font-weight: 600; }
+  .nf, .fm, .nc, .nn, .ne, .nx                   { color: #b8d0ff; }
+  .sr, .si, .nv, .vc, .vg, .vi, .bp         { color: #c8e0ff; }
   code { color: rgba(88,166,255,.92) !important; }
 }
 
@@ -180,20 +179,20 @@
 
   pre { color: #1a2535 !important; }
 
-  // GitHub Light tokens
-  .token.comment, .token.prolog, .token.doctype, .token.cdata { color: #4f5866 !important; }
-  .token.punctuation                          { color: #24292e !important; }
-  .token.property, .token.tag, .token.boolean,
-  .token.number, .token.constant, .token.symbol, .token.deleted { color: #0550ae !important; }
-  .token.selector, .token.attr-name, .token.string, .token.char,
-  .token.builtin, .token.inserted             { color: #032f62 !important; }
-  .token.operator, .token.entity, .token.url  { color: #b31d28 !important; }
-  .token.atrule, .token.attr-value, .token.keyword { color: #b31d28 !important; font-weight: 600; }
-  .token.function, .token.class-name          { color: #6639ba !important; }
-  .token.regex, .token.important, .token.variable { color: #953800 !important; }
+  // GitHub Light colours
+  .c, .ch, .cd, .cm, .cp, .cpf, .c1, .cs         { color: #4f5866; }
+  .p, .pi                                        { color: #24292e; }
+  .m, .mb, .mf, .mh, .mi, .mo, .mx, .il, .no, .kc, .nt, .nl, .ld, .gd { color: #0550ae; }
+  .s, .s1, .s2, .sa, .sb, .sc, .dl, .sd, .sh, .sx, .ss, .na, .nb, .gi { color: #032f62; }
+  .o, .ow, .ni, .l, .se                             { color: #b31d28; }
+  .k, .kd, .kn, .kp, .kr, .kt, .kv, .gh, .gu { color: #b31d28; }
+  &.language-yaml .na, &.language-yml .na, &.language-ini .py, &.language-toml .na { color: #b31d28; }
+  .nf, .fm, .nc, .nn, .ne, .nx                   { color: #6639ba; }
+  .sr, .si, .nv, .vc, .vg, .vi, .bp         { color: #953800; }
   code { color: #24292e !important; }
 }
 
+@media (scripting: none) { .code-block-wrapper .copy-btn { display: none; } }
 @media (prefers-reduced-motion: reduce) { .code-block-body::after { animation: none; } }
 
 // --------------------------------------------------------------------------

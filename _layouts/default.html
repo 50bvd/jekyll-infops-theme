@@ -3,7 +3,7 @@
 {% comment %} Cache busting: assets keep their names, so every build adds ?v=<build time>
    to local CSS / JS URLs — browsers fetch the new files right after a deployment {% endcomment %}
 {% capture av %}?v={{ site.time | date: '%s' }}{% endcapture %}
-<html lang="{{ site.lang | default: 'en' }}" data-theme="{% if default_theme == 'light' %}light{% else %}dark{% endif %}" data-theme-default="{{ default_theme }}" data-toc-min="{{ site.theme_config.toc_min_headings | default: 1 }}">
+<html lang="{{ site.lang | default: 'en' }}" data-theme="{% if default_theme == 'light' %}light{% else %}dark{% endif %}" data-theme-default="{{ default_theme }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -47,8 +47,7 @@
   <link rel="preload" href="{{ '/assets/vendor/fonts/inter-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   {% endunless %}
 
-  {% comment %} Font Awesome 6.7.2 and Prism 1.30.0 are served from the site itself (assets/vendor/) — no CDN needed {% endcomment %}
-  {% assign prism_theme = site.data.theme.code.theme | default: 'prism-tomorrow' | slugify %}
+  {% comment %} Font Awesome 6.7.2 is served from the site itself (assets/vendor/) — no CDN needed {% endcomment %}
   {% comment %} Icons: a subset with only the icons the site uses (tools/fontawesome/subset.py, ~16 KB);
      theme_config.icons: full loads the whole Font Awesome set (~340 KB) {% endcomment %}
   {% if site.theme_config.icons == "full" %}
@@ -56,7 +55,6 @@
   {% else %}
   <link rel="stylesheet" href="{{ '/assets/vendor/fontawesome/subset/fa-subset.css' | relative_url }}{{ av }}">
   {% endif %}
-  <link rel="stylesheet" href="{{ '/assets/vendor/prism/themes/' | append: prism_theme | append: '.min.css' | relative_url }}{{ av }}">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}{{ av }}">
   {% comment %} After style.css on purpose: options from _data/theme.yml override the theme {% endcomment %}
   {% include custom-styles.html %}
@@ -123,16 +121,12 @@
   {% assign js_bundles = true %}
   {% if site.theme_config.js_bundles == false %}{% assign js_bundles = false %}{% endif %}
 
-  {% comment %} Site modules + terminal engine (window.Terminal.register() works on every page).
-     code-blocks.js, first in the bundle, must run before Prism. {% endcomment %}
+  {% comment %} Site modules + terminal engine (window.Terminal.register() works on every page). {% endcomment %}
   {% if js_bundles %}
   <script src="{{ '/assets/js/site.bundle.js' | relative_url }}{{ av }}" defer></script>
   {% else %}{% for f in site.data.js_bundles.site %}
   <script src="{{ f | prepend: '/' | relative_url }}{{ av }}" defer></script>{% endfor %}
   {% endif %}
-
-  <script src="{{ '/assets/vendor/prism/prism-core.min.js' | relative_url }}{{ av }}" defer></script>
-  <script src="{{ '/assets/vendor/prism/plugins/autoloader/prism-autoloader.min.js' | relative_url }}{{ av }}" defer></script>
 
   {% comment %} Commands and games only where there is a terminal to run them (home hero,
      or any page with `terminal: true` in its front matter). The emulators (gba.js,

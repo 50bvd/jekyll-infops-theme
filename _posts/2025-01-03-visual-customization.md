@@ -160,22 +160,15 @@ colors:
 
 ---
 
-## Code block syntax theme
+## Code blocks
 
 ```yaml
 code:
-  theme: "prism-tomorrow"   # default
+  header_bg:  ""   # header background (dark theme)
+  lang_color: ""   # language label colour (dark theme)
 ```
 
-Available Prism themes (loaded from jsDelivr, Prism 1.30):
-
-| Value | Style |
-|---|---|
-| `prism-tomorrow` | Dark, muted — default |
-| `prism-okaidia` | Dark, vivid — Monokai-like |
-| `prism-solarizedlight` | Light, warm |
-| `prism-twilight` | Dark, purple tones |
-| `prism-coy` | Light, minimal |
+Code is coloured when the site is built. The colours themselves are in `_sass/_components.scss`, under *Syntax colours* (dark) and *GitHub Light colours* (light).
 
 ---
 

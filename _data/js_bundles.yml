@@ -2,7 +2,7 @@
 # fewer requests, which matters most on phones. Order = execution order.
 # theme_config.js_bundles: false loads the files one by one instead (debugging).
 site:
-  - assets/js/modules/code-blocks.js      # must run before Prism (loaded right after the bundle)
+  - assets/js/modules/code-blocks.js
   - assets/js/modules/notifications.js
   - assets/js/modules/theme-toggle.js
   - assets/js/modules/canvas.js

@@ -75,13 +75,13 @@ journalctl -u prometheus -f --since "10 minutes ago"
 ```
 ````
 
-The theme wraps every block in a styled header (language label + Copy button) and a CRT-style dark body. The copy button captures the raw source text — Prism tokenisation doesn't leak into the clipboard.
+The theme wraps every block in a styled header (language label + Copy button) and a CRT-style dark body. The copy button copies the plain source text.
 
 **Supported identifiers** (non-exhaustive):
 
-`bash` · `sh` · `zsh` · `powershell` · `yaml` · `json` · `toml` · `ini` · `nginx` · `dockerfile` · `python` · `ruby` · `javascript` · `typescript` · `go` · `rust` · `sql` · `html` · `css` · `scss` · `diff` · `markdown`
+`bash` · `sh` · `zsh` · `powershell` · `yaml` · `json` · `toml` · `ini` · `nginx` · `haproxy` · `dockerfile` · `python` · `ruby` · `javascript` · `typescript` · `go` · `rust` · `sql` · `html` · `css` · `scss` · `diff` · `markdown`
 
-Full list: [prismjs.com/#supported-languages](https://prismjs.com/#supported-languages)
+Colouring is done by [Rouge](https://github.com/rouge-ruby/rouge/wiki/List-of-supported-languages-and-lexers) when the site is built: no script runs in the browser. `haproxy` and extra `bash` commands come from `_plugins/rouge_lexers.rb`.
 
 ---
 

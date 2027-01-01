@@ -4,8 +4,8 @@ title: "Color Themes — Palettes, Fonts & Code Highlighting"
 date: 2025-01-07 10:00:00 +0100
 author: "50bvd"
 categories: [documentation]
-tags: [colors, themes, customization, fonts, prism, _data]
-description: "Switch color palettes, change fonts and Prism syntax themes — all from _data/theme.yml, no SCSS needed. Includes 5 ready-to-use palettes."
+tags: [colors, themes, customization, fonts, _data]
+description: "Switch color palettes and change fonts — all from _data/theme.yml, no SCSS needed. Includes 5 ready-to-use palettes."
 toc: true
 ---
 
@@ -149,22 +149,9 @@ The defaults are self-hosted. Any Google Fonts name works: the theme builds the 
 
 ---
 
-## Prism.js code theme
+## Code colours
 
-```yaml
-code:
-  theme: "prism-tomorrow"
-```
-
-| Value | Description |
-|---|---|
-| `prism-tomorrow` | Dark, muted — default. Pairs well with all dark palettes |
-| `prism-okaidia` | Dark, saturated — Monokai-inspired |
-| `prism-solarizedlight` | Warm light background |
-| `prism-twilight` | Dark with purple tones |
-| `prism-coy` | Minimal light |
-
-The CRT scanline effect and blue phosphor glow in code blocks are rendered in CSS on top of Prism's base theme — they persist regardless of which Prism theme you choose.
+Code blocks follow the dark and light themes by themselves. Their colours are in `_sass/_components.scss`, under *Syntax colours* (dark) and *GitHub Light colours* (light).
 
 ---
 
