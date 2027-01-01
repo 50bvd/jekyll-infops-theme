@@ -46,6 +46,10 @@ theme_config:
   covers:
     style: "keyword"
 
+  # Folders mounted on the server, not in the repository (docker-compose.50bvd.yml)
+  checks:
+    ignore: ["/assets/img/", "/assets/roms/"]
+
   footer:
     hosting:      "Self-hosted"   # the public demo keeps "GitHub Pages"
     hosting_icon: "fas fa-server"

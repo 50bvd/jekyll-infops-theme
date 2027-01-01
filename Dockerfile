@@ -58,7 +58,8 @@ COPY . .
 
 # SITE_CONFIG: extra config layered on _config.yml (the personal server uses _config.perso.yml)
 ARG SITE_CONFIG=_config.perso.yml
-RUN JEKYLL_ENV=production bundle exec jekyll build \
+# checks.txt: what _plugins/site_checks.rb found, shown by scripts/deploy.sh
+RUN touch /checks.txt && INFOPS_CHECKS_REPORT=/checks.txt JEKYLL_ENV=production bundle exec jekyll build \
       --config "_config.yml,${SITE_CONFIG}" --destination /dist
 
 # ─── Export of the built site (used by scripts/deploy.sh) ────────────────────
@@ -72,7 +73,7 @@ FROM base AS builder-preprod
 WORKDIR /site
 COPY . .
 
-RUN JEKYLL_ENV=production bundle exec jekyll build \
+RUN touch /checks.txt && INFOPS_CHECKS_REPORT=/checks.txt JEKYLL_ENV=production bundle exec jekyll build \
       --config _config.yml,_config.perso.yml,_config.preprod.yml --destination /dist
 
 # ─── Apache httpd image shared by prod-httpd and preprod ─────────────────────
@@ -90,10 +91,12 @@ HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
 # ─── Production: Apache httpd container serving 50bvd.com ────────────────────
 FROM httpd-base AS prod-httpd
 COPY --from=builder /dist /usr/local/apache2/htdocs
+COPY --from=builder /checks.txt /usr/local/apache2/checks.txt
 
 # ─── Preprod: same image, noindex build + X-Robots-Tag ───────────────────────
 FROM httpd-base AS preprod
 COPY --from=builder-preprod /dist /usr/local/apache2/htdocs
+COPY --from=builder-preprod /checks.txt /usr/local/apache2/checks.txt
 CMD ["httpd-foreground", "-DPREPROD"]
 
 # ─── Stage 4 : production (lightweight nginx) ────────────────────────────────

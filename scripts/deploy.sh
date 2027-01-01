@@ -43,6 +43,19 @@ deploy_service() {
   $COMPOSE up -d --no-build "$svc"
   sleep 2
   $COMPOSE ps "$svc"
+  show_checks "$svc"
+}
+
+# Broken links, missing images or descriptions… found by _plugins/site_checks.rb
+# while building (Docker hides the output of the build). Information only.
+show_checks() {
+  local found
+  found="$($COMPOSE exec -T "$1" cat /usr/local/apache2/checks.txt 2>/dev/null)" || { log "Checks: no report"; return 0; }
+  if [ -z "$found" ]; then
+    log "Checks: nothing to report"
+  else
+    printf '\033[1;33m==> Checks: %s point(s) to look at\033[0m\n%s\n' "$(printf '%s\n' "$found" | wc -l)" "$found"
+  fi
 }
 
 deploy_host() {
