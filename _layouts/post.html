@@ -139,11 +139,13 @@ layout: default
     {% endif %}
 
     <!-- Related Posts -->
-    {% if cfg.show_related_posts != false and site.related_posts.size > 0 %}
+    {% assign related = page.related | default: site.related_posts %}
+    {% assign related_count = cfg.related_posts_count | default: 3 %}
+    {% if cfg.show_related_posts != false and related.size > 0 %}
     <section class="related-posts reveal">
       <h3><i class="fas fa-bookmark" aria-hidden="true"></i> Related Posts</h3>
       <div class="related-grid">
-        {% for post in site.related_posts limit:3 %}
+        {% for post in related limit: related_count %}
           <article class="related-card">
             <div class="related-meta">
               <time class="related-date" datetime="{{ post.date | date_to_xmlschema }}">

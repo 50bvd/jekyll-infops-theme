@@ -128,8 +128,18 @@ theme_config:
   show_share_buttons:    true
   show_post_nav:         true
   show_related_posts:    true
+  related_posts_count:   3      # closest posts by tags and categories
   show_reading_progress: true
   show_screenshot_placeholders: false   # true: dashed boxes for screenshots not added yet (preprod)
+
+  # ── Checks at the end of each build ────────────────────────────────────
+  # Warns about broken internal links and images, missing #sections, and posts
+  # without a description, tags or alternative texts.
+  checks:
+    enabled: true
+    strict:  false   # true = the build fails when something is reported
+    ignore:          # paths served from elsewhere, or broken on purpose
+      - "/this-page-does-not-exist"   # demo of the 404 page (pages/test.html)
 
   # ── Article covers ─────────────────────────────────────────────────────
   # Front matter `image:` (+ `image_light:`) = your own cover. Without it, a cover is

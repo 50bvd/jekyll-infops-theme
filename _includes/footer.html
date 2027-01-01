@@ -16,8 +16,9 @@
           {% if site.data.social.links %}
             {% for link in site.data.social.links %}
               {% if link.url and link.url != "" %}
-              <a href="{{ link.url }}"
-                 {% unless link.url contains '/' and link.url.size < 10 %}
+              {% assign first_char = link.url | slice: 0 %}
+              <a href="{% if first_char == '/' %}{{ link.url | relative_url }}{% else %}{{ link.url }}{% endif %}"
+                 {% unless first_char == '/' %}
                    target="_blank" rel="noopener noreferrer"
                  {% endunless %}
                  aria-label="{{ link.name }}"
